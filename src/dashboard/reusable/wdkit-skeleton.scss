@@ -1,0 +1,152 @@
+// skeleton design
+.tpae-skeleton-main-wrap {
+  position: relative;
+  width: 100%;
+
+  .tpae-skeleton-boxed {
+    position: relative;
+
+    ul {
+      display: flex;
+      column-gap: 10px;
+      list-style: none;
+      position: absolute;
+      right: 26px;
+      top: 15px;
+      z-index: 1;
+    }
+  }
+
+  .tpae-skeleton-square {
+    height: fit-content;
+    min-height: 195px;
+    border-radius: 6px;
+    background: rgba(130, 130, 130, 0.2);
+    background: -webkit-gradient(linear,
+        left top,
+        right top,
+        color-stop(8%, rgba(130, 130, 130, 0.2)),
+        color-stop(18%, rgba(130, 130, 130, 0.3)),
+        color-stop(33%, rgba(130, 130, 130, 0.2)));
+    background: linear-gradient(to right,
+        rgba(130, 130, 130, 0.2) 8%,
+        rgba(130, 130, 130, 0.3) 18%,
+        rgba(130, 130, 130, 0.2) 33%);
+    background-size: 800px 100px;
+    animation: wkit-squares-anim 2s infinite ease-out;
+  }
+
+  .tpae-title-meta-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .tpae-template-bg {
+    margin-bottom: 15px;
+  }
+
+  .template-page-kit-title {
+    width: 80%;
+    position: relative;
+    display: block;
+  }
+
+  .tpae-select-skeleton {
+    width: 20%;
+
+    .tpae-skeleton-line {
+      width: 100%;
+    }
+  }
+
+  .tpae-action-inner {
+    width: 100%;
+  }
+
+  .tpae-skeleton-line {
+    width: 60%;
+    height: 12px;
+    margin-bottom: 6px;
+    border-radius: 2px;
+    background: rgba(130, 130, 130, 0.2);
+    background: -webkit-gradient(linear,
+        left top,
+        right top,
+        color-stop(8%, rgba(130, 130, 130, 0.2)),
+        color-stop(18%, rgba(130, 130, 130, 0.3)),
+        color-stop(33%, rgba(130, 130, 130, 0.2)));
+    background: linear-gradient(to right,
+        rgba(130, 130, 130, 0.2) 8%,
+        rgba(130, 130, 130, 0.3) 18%,
+        rgba(130, 130, 130, 0.2) 33%);
+    background-size: 800px 100px;
+    animation: wkit-wave-lines-anim 2s infinite ease-out;
+
+    @media (max-width: 1024px) {
+      width: 90px;
+    }
+  }
+
+  .tpae-img-border-rounded {
+    height: fit-content;
+    width: 30px;
+    min-height: 30px;
+    border-radius: 50px;
+    background: rgba(130, 130, 130, 0.2);
+    background: -webkit-gradient(linear,
+        left top,
+        right top,
+        color-stop(8%, rgba(130, 130, 130, 0.2)),
+        color-stop(18%, rgba(130, 130, 130, 0.3)),
+        color-stop(33%, rgba(130, 130, 130, 0.2)));
+    background: linear-gradient(to right,
+        rgba(130, 130, 130, 0.2) 8%,
+        rgba(130, 130, 130, 0.3) 18%,
+        rgba(130, 130, 130, 0.2) 33%);
+    background-size: 800px 100px;
+    animation: wkit-squares-anim 2s infinite ease-out;
+  }
+
+  .tpae-small-img-box {
+    height: fit-content;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: rgba(130, 130, 130, 0.2);
+    background: -webkit-gradient(linear,
+        left top,
+        right top,
+        color-stop(8%, rgba(130, 130, 130, 0.2)),
+        color-stop(18%, rgba(130, 130, 130, 0.3)),
+        color-stop(33%, rgba(130, 130, 130, 0.2)));
+    background: linear-gradient(to right,
+        rgba(130, 130, 130, 0.2) 8%,
+        rgba(130, 130, 130, 0.3) 18%,
+        rgba(130, 130, 130, 0.2) 33%);
+    background-size: 800px 100px;
+    animation: wkit-squares-anim 2s infinite ease-out;
+  }
+
+  .tpae-skeleton-inner-boxed {
+    padding: 15px;
+    border: 1px solid #f1f1f4;
+    box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.03);
+    border-radius: 6px;
+    position: relative;
+    background-color: #fff;
+  }
+}
+
+@keyframes wkit-squares-anim {
+
+  0% {
+    background-position: -468px 0;
+  }
+
+  100% {
+    background-position: 468px 0;
+  }
+}

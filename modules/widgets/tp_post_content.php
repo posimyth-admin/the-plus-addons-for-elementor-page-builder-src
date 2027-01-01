@@ -1,0 +1,635 @@
+<?php
+/**
+ * Widget Name: Post Content
+ * Description: Post Content
+ * Author: Theplus
+ * Author URI: https://posimyth.com
+ *
+ * @package the-plus-addons-for-elementor-page-builder
+ */
+
+namespace TheplusAddons\Widgets;
+
+use TheplusAddons\Widgets\Base\Plus_Widget_Base;
+use Elementor\Controls_Manager;
+use Elementor\Utils;
+use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Core\Kits\Documents\Tabs\Global_Typography;
+
+use TheplusAddons\L_Theplus_Element_Load;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+/**
+ * Class ThePlus_Post_Content
+ */
+class ThePlus_Post_Content extends Plus_Widget_Base {
+	/**
+	 * Get Widget Name.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 */
+	public function get_name() {
+		return 'tp-post-content';
+	}
+
+	/**
+	 * Get Widget Title.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 */
+	public function get_title() {
+		return esc_html__( 'Post Content', 'the-plus-addons-for-elementor-page-builder' );
+	}
+
+	/**
+	 * Get Widget Icon.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 */
+	public function get_icon() {
+		return 'theplus-i-post-content tpae-editor-logo';
+	}
+
+	/**
+	 * Get Widget categories.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 */
+	public function get_categories() {
+		return array( 'plus-essential', 'plus-single' );
+	}
+
+	/**
+	 * Get Widget keywords.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 */
+	public function get_keywords() {
+		return array( 'Tp Post Content', 'Blog Content', 'Dynamic Post Content', 'Post Excerpt' );
+	}
+	public function is_dynamic_content(): bool {
+		return true;
+	}	/**
+	 * Register controls.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 */
+	protected function register_controls() {
+
+		$this->start_controls_section(
+			'content_section',
+			array(
+				'label' => esc_html__( 'Content', 'the-plus-addons-for-elementor-page-builder' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
+		);
+		$this->add_control(
+			'posttype',
+			array(
+				'label'       => esc_html__( 'Post Types', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'singlepage',
+				'options'     => array(
+					'singlepage'  => esc_html__( 'Single Page', 'the-plus-addons-for-elementor-page-builder' ),
+					'archivepage' => esc_html__( 'Archive Page', 'the-plus-addons-for-elementor-page-builder' ),
+				),
+				'description' => wp_kses_post(
+					sprintf(
+						'<p class="tp-controller-label-text"><i>%s</i></p>',
+						esc_html__( 'Select Single Page to show the same content style across all single post pages, or choose Archive Page to display uniform content for all posts in listings.', 'the-plus-addons-for-elementor-page-builder' )
+					)
+				),
+			)
+		);
+		$this->add_control(
+			'postContentType',
+			array(
+				'type'        => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Content Type', 'the-plus-addons-for-elementor-page-builder' ),
+				'default'     => 'default',
+				'options'     => array(
+					'default' => esc_html__( 'Full Content', 'the-plus-addons-for-elementor-page-builder' ),
+					'excerpt' => esc_html__( 'Excerpt', 'the-plus-addons-for-elementor-page-builder' ),
+				),
+				'description' => wp_kses_post(
+					sprintf(
+						'<p class="tp-controller-label-text"><i>%s</i></p>',
+						esc_html__( 'Choose whether to show the full post content or only a short excerpt.', 'the-plus-addons-for-elementor-page-builder' )
+					)
+				),
+				'condition'   => array(
+					'posttype' => 'singlepage',
+				),
+			)
+		);
+		$this->add_control(
+			'postContentEditorType',
+			array(
+				'type'        => Controls_Manager::SELECT,
+				'label'       => esc_html__( 'Content', 'the-plus-addons-for-elementor-page-builder' ),
+				'default'     => 'default',
+				'options'     => array(
+					'default'   => esc_html__( 'Elementor', 'the-plus-addons-for-elementor-page-builder' ),
+					'wordpress' => esc_html__( 'Wordpress', 'the-plus-addons-for-elementor-page-builder' ),
+				),
+				'description' => wp_kses_post(
+					sprintf(
+						'<p class="tp-controller-label-text"><i>%s</i></p>',
+						esc_html__( 'Choose whether to display post content created using Elementor or the default WordPress editor.', 'the-plus-addons-for-elementor-page-builder' )
+					)
+				),
+				'condition'   => array(
+					'posttype' => 'singlepage',
+				),
+			)
+		);
+		$this->add_responsive_control(
+			'alignment',
+			array(
+				'label'     => esc_html__( 'Alignment', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::CHOOSE,
+				'default'   => 'flex-start',
+				'options'   => array(
+					'flex-start' => array(
+						'title' => esc_html__( 'Left', 'the-plus-addons-for-elementor-page-builder' ),
+						'icon'  => 'eicon-text-align-left',
+					),
+					'center'     => array(
+						'title' => esc_html__( 'Center', 'the-plus-addons-for-elementor-page-builder' ),
+						'icon'  => 'eicon-text-align-center',
+					),
+					'flex-end'   => array(
+						'title' => esc_html__( 'Right', 'the-plus-addons-for-elementor-page-builder' ),
+						'icon'  => 'eicon-text-align-right',
+					),
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .tp-post-content' => 'align-items: {{VALUE}};',
+				),
+				'separator' => 'before',
+			)
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'tpebl_section_needhelp',
+			array(
+				'label' => esc_html__( 'Need Help?', 'the-plus-addons-for-elementor-page-builder' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			)
+		);
+		$this->add_control(
+			'tpebl_help_control',
+			array(
+				'label'   => __( 'Need Help', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'    => 'tpae_need_help',
+				'default' => array(
+					array(
+						'label' => __( 'Read Docs', 'the-plus-addons-for-elementor-page-builder' ),
+						'url'   => 'https://theplusaddons.com/docs/customize-post-content-in-elementor-blog-post/?utm_source=wpbackend&utm_medium=elementoreditor&utm_campaign=widget',
+					),
+					array(
+						'label' => __( 'Watch Video', 'the-plus-addons-for-elementor-page-builder' ),
+						'url'   => 'https://youtu.be/sU-gLRCZnLs',
+					),
+				),
+			)
+		);
+		$this->end_controls_section();
+
+		if ( ! tpae_wl_pluginads_enabled() ) {
+			$this->start_controls_section(
+				'tpae_theme_builder_sec',
+				array(
+					'label' => esc_html__( 'Use with Theme Builder', 'the-plus-addons-for-elementor-page-builder' ),
+					'tab'   => Controls_Manager::TAB_CONTENT,
+				)
+			);
+			$this->add_control(
+				'tpae_theme_builder',
+				array(
+					'type'        => 'tpae_theme_builder',
+					'notice'      => esc_html__( 'We recommend using this widget in the Post Single Page Template to render the main content dynamically.', 'the-plus-addons-for-elementor-page-builder' ),
+					'button_text' => esc_html__( 'Create Single Page', 'the-plus-addons-for-elementor-page-builder' ),
+					'page_type'   => 'tp_singular_page',
+				)
+			);
+			$this->end_controls_section();
+		}
+
+		$this->start_controls_section(
+			'section_excerpts_style',
+			array(
+				'label' => esc_html__( 'Excerpts', 'the-plus-addons-for-elementor-page-builder' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->add_responsive_control(
+			'padding',
+			array(
+				'label'      => esc_html__( 'Padding', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .tp-post-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_control(
+			'content_icon_color',
+			array(
+				'label'     => esc_html__( 'Content Icon Color', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'after',
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .tp-post-content i' => 'color: {{VALUE}};',
+				),
+			)
+		);
+		$this->add_control(
+			'heading_typography_heading',
+			array(
+				'label'     => esc_html__( 'Heading', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'heading_typography',
+				'label'    => esc_html__( 'Typography', 'the-plus-addons-for-elementor-page-builder' ),
+				'global'   => array(
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				),
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+				'selector' => '{{WRAPPER}} .tp-post-content h1, {{WRAPPER}} .tp-post-content h2, {{WRAPPER}} .tp-post-content h3, {{WRAPPER}} .tp-post-content h4, {{WRAPPER}} .tp-post-content h5, {{WRAPPER}} .tp-post-content h6',
+			)
+		);
+		$this->start_controls_tabs( 'tabs_heading_style' );
+		$this->start_controls_tab(
+			'tab_heading_normal',
+			array(
+				'label' => esc_html__( 'Normal', 'the-plus-addons-for-elementor-page-builder' ),
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+			)
+		);
+		$this->add_control(
+			'heading_color',
+			array(
+				'label'     => esc_html__( 'Color', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'after',
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .tp-post-content h1, {{WRAPPER}} .tp-post-content h2, {{WRAPPER}} .tp-post-content h3, {{WRAPPER}} .tp-post-content h4, {{WRAPPER}} .tp-post-content h5, {{WRAPPER}} .tp-post-content h6' => 'color: {{VALUE}};',
+				),
+			)
+		);
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'tab_heading_hover',
+			array(
+				'label' => esc_html__( 'Hover', 'the-plus-addons-for-elementor-page-builder' ),
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+			)
+		);
+		$this->add_control(
+			'heading_hover_color',
+			array(
+				'label'     => esc_html__( 'Color', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::COLOR,
+				'separator' => 'after',
+				'condition' => array(
+					'posttype' => 'singlepage',
+					'postContentEditorType' => 'wordpress'
+				),
+				'selectors' => array(
+					'{{WRAPPER}} .tp-post-content:hover h1, {{WRAPPER}} .tp-post-content:hover h2, {{WRAPPER}} .tp-post-content:hover h3, {{WRAPPER}} .tp-post-content:hover h4, {{WRAPPER}} .tp-post-content:hover h5, {{WRAPPER}} .tp-post-content:hover h6' => 'color: {{VALUE}};',
+				),
+			)
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+		$this->add_control(
+			'excerptstypography_heading',
+			array(
+				'label'     => esc_html__( 'Excerpts', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'excerptstypography',
+				'label'    => esc_html__( 'Typography', 'the-plus-addons-for-elementor-page-builder' ),
+				'global'   => array(
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
+				),
+				'selector' => '{{WRAPPER}} .tp-post-content',
+			)
+		);
+		$this->start_controls_tabs( 'tabs_excerpts_style' );
+		$this->start_controls_tab(
+			'tab_excerpts_normal',
+			array(
+				'label' => esc_html__( 'Normal', 'the-plus-addons-for-elementor-page-builder' ),
+			)
+		);
+		$this->add_control(
+			'NormalColor',
+			array(
+				'label'     => esc_html__( 'Color', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
+				'selectors' => array(
+					'{{WRAPPER}} .tp-post-content' => 'color: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			array(
+				'name'     => 'boxBg',
+				'types'    => array( 'classic', 'gradient' ),
+				'selector' => '{{WRAPPER}} .tp-post-content',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'boxBorder',
+				'label'    => esc_html__( 'Border', 'the-plus-addons-for-elementor-page-builder' ),
+				'selector' => '{{WRAPPER}} .tp-post-content',
+			)
+		);
+		$this->add_responsive_control(
+			'boxBorderRadius',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .tp-post-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'     => 'boxBoxShadow',
+				'selector' => '{{WRAPPER}} .tp-post-content',
+			)
+		);
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'tab_title_hover',
+			array(
+				'label' => esc_html__( 'Hover', 'the-plus-addons-for-elementor-page-builder' ),
+			)
+		);
+		$this->add_control(
+			'HoverColor',
+			array(
+				'label'     => esc_html__( 'Color', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
+				'selectors' => array(
+					'{{WRAPPER}} .tp-post-content:hover' => 'color: {{VALUE}}',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			array(
+				'name'     => 'boxBgHover',
+				'types'    => array( 'classic', 'gradient' ),
+				'selector' => '{{WRAPPER}} .tp-post-content:hover',
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			array(
+				'name'     => 'boxBorderHover',
+				'label'    => esc_html__( 'Border', 'the-plus-addons-for-elementor-page-builder' ),
+				'selector' => '{{WRAPPER}} .tp-post-content:hover',
+			)
+		);
+		$this->add_responsive_control(
+			'boxBorderRadiusHover',
+			array(
+				'label'      => esc_html__( 'Border Radius', 'the-plus-addons-for-elementor-page-builder' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', '%' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .tp-post-content:hover' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
+			)
+		);
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			array(
+				'name'     => 'boxBoxShadowHover',
+				'selector' => '{{WRAPPER}} .tp-post-content:hover',
+			)
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+		$this->end_controls_section();
+
+		if ( defined( 'L_THEPLUS_VERSION' ) && ! defined( 'THEPLUS_VERSION' ) ) {
+			include L_THEPLUS_PATH . 'modules/widgets/theplus-profeatures.php';
+		}
+	}
+
+	/**
+	 * Render Post Content
+	 *
+	 * Written in PHP and HTML.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @version 5.4.2
+	 *
+	 * @param bool $wrapper Whether to wrap the rendered content in a wrapper. Default is false.
+	 */
+	protected function render( $wrapper = false ) {
+		$settings          = $this->get_settings_for_display();
+		$posttype          = ! empty( $settings['posttype'] ) ? $settings['posttype'] : 'singlepage';
+		$post_content_type = ! empty( $settings['postContentType'] ) ? $settings['postContentType'] : 'default';
+
+		$post_content_editor_type = ! empty( $settings['postContentEditorType'] ) ? $settings['postContentEditorType'] : 'default';
+
+		if ( 'singlepage' === $posttype ) {
+
+			if ( 'default' === $post_content_type ) {
+
+				if ( strtolower( 'WordPress' ) === strtolower( $post_content_editor_type ) ) {
+
+					static $views_ids = array();
+
+					$post_id = get_the_ID();
+					if ( ! isset( $post_id ) ) {
+						return '';
+					}
+					if ( isset( $views_ids[ $post_id ] ) ) {
+						$is_debug = defined( 'WP_DEBUG' ) && WP_DEBUG &&
+							defined( 'WP_DEBUG_DISPLAY' ) && WP_DEBUG_DISPLAY;
+
+						return $is_debug ?
+							esc_html__( 'Block Re-rendering halted', 'the-plus-addons-for-elementor-page-builder' ) :
+							'';
+					}
+
+					$views_ids[ $post_id ] = true;
+
+					global $current_screen;
+					if ( isset( $current_screen ) && method_exists( $current_screen, 'is_block_editor' ) && $current_screen->is_block_editor() ) {
+						$content = wp_strip_all_tags( get_the_content( '', true, $post ) );
+					} else {
+						$post = get_post( $post_id );
+						if ( ! $post || 'nxt_builder' === $post->post_type ) {
+							return '';
+						}
+
+						if ( ( 'publish' !== $post->post_status && 'draft' !== $post->post_status && 'private' !== $post->post_status ) || ! empty( $post->post_password ) ) {
+							return '';
+						}
+
+						$content = apply_filters( 'the_content', $post->post_content );
+						echo '<div class="tp-post-content tp-wp-content">' . balanceTags( $content, true ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Post content already rendered by the_content / Elementor, escaped by those renderers.
+					}
+					unset( $views_ids[ $post_id ] );
+				} else {
+					static $posts = array();
+					$post         = get_post();
+
+					/* No post in context (generic page, not a Theme Builder single/archive template). */
+					if ( ! $post instanceof \WP_Post ) {
+						return;
+					}
+
+					if ( post_password_required( $post->ID ) ) {
+						echo get_the_password_form( $post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core password form markup.
+						return;
+					}
+					if ( isset( $posts[ $post->ID ] ) ) {
+						return;
+					}
+
+					$posts[ $post->ID ] = true;
+
+					$editor   = L_Theplus_Element_Load::elementor()->editor;
+					$editmode = $editor->is_edit_mode();
+
+					if ( L_Theplus_Element_Load::elementor()->preview->is_preview_mode( $post->ID ) ) {
+						$content = L_Theplus_Element_Load::elementor()->preview->builder_wrapper( '' );
+					} else {
+						$document = L_Theplus_Element_Load::elementor()->documents->get( $post->ID );
+						if ( $document ) {
+							$preview_type = $document->get_settings( 'preview_type' );
+							$preview_id   = $document->get_settings( 'preview_id' );
+
+							if ( ! empty( $preview_type ) && 0 === strpos( $preview_type, 'single' ) && ! empty( $preview_id ) ) {
+								$post = get_post( $preview_id );
+
+								if ( ! $post ) {
+									return;
+								}
+							}
+						}
+						$editor->set_edit_mode( false );
+						$content = L_Theplus_Element_Load::elementor()->frontend->get_builder_content( $post->ID, true );
+
+						if ( empty( $content ) ) {
+							L_Theplus_Element_Load::elementor()->frontend->remove_content_filter();
+							setup_postdata( $post );
+
+							$content = apply_filters( 'the_content', get_the_content() );
+
+							wp_link_pages(
+								array(
+									'before'      => '<div class="page-links elementor-page-links"><span class="page-links-title elementor-page-links-title">' . __( 'Pages:', 'the-plus-addons-for-elementor-page-builder' ) . '</span>',
+									'after'       => '</div>',
+									'link_before' => '<span>',
+									'link_after'  => '</span>',
+									'pagelink'    => '<span class="screen-reader-text">' . __( 'Page', 'the-plus-addons-for-elementor-page-builder' ) . ' </span>%',
+									'separator'   => '<span class="screen-reader-text">, </span>',
+								)
+							);
+
+							L_Theplus_Element_Load::elementor()->frontend->add_content_filter();
+
+							return;
+						}
+						/*
+						 * get_builder_content() returns finished HTML. Running it through
+						 * 'the_content' again would expand shortcodes found in
+						 * visitor-supplied text (comments, form entries) a second time.
+						 *
+						 * @since 6.6.3
+						 */
+					}
+					L_Theplus_Element_Load::elementor()->editor->set_edit_mode( $editmode );
+
+					if ( ! empty( $wrapper ) ) {
+						echo '<div class="tp-post-content">' . balanceTags( $content, true ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Post content already rendered by the_content / Elementor, escaped by those renderers.
+					} else {
+						echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Post content already rendered by the_content / Elementor, escaped by those renderers.
+					}
+				}
+			} elseif ( 'excerpt' === $post_content_type ) {
+
+				echo '<div class="tp-post-content">';
+
+				the_excerpt( get_the_ID() );
+
+				echo '</div>';
+			}
+		} elseif ( 'archivepage' === $posttype ) {
+
+			if ( is_category() || is_tag() || is_tax() ) {
+				echo wp_kses_post( term_description() );
+			}
+		}
+	}
+}

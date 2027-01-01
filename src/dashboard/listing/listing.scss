@@ -1,0 +1,121 @@
+@import "../../style/global.scss";
+
+.tpae_list_cov_main {
+
+    .tpae-widget-categories {
+        box-shadow: 0px 10px 10px 0px #00000008;
+        top: 115px;
+
+        .tpae-cat-strip-cov-main .tpae-cate-btns-cover .tpae-category-btn {
+            font-weight: 500;
+
+            &.tpae_active {
+                background-color: $theplus_purple;
+                color: $theplus_white;
+                border-color: $theplus_purple;
+            }
+        }
+    }
+
+    .theplus_listing_inner_content_cover {
+        display: flex;
+        padding: 25px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 20px;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
+
+        .tpae_card_heading_strip {
+            justify-content: unset;
+            gap: 5px;
+        }
+
+    }
+
+    .tpae-main-tooltip {
+        position: relative;
+
+        .theplus_text_tooltip {
+            position: absolute;
+            bottom: 32px;
+            left: -75px;
+            visibility: hidden;
+            width: max-content;
+            background-color: $theplus_black;
+            color: $theplus_white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px 8px;
+            z-index: 1;
+            margin: 0;
+            transition: 0.3s linear;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 100%;
+                left: 29%;
+                margin-left: -5px;
+                border-width: 5px;
+                border-style: solid;
+                border-color: black transparent transparent transparent;
+            }
+
+        }
+
+        &:hover {
+            .theplus_text_tooltip {
+                visibility: visible;
+                bottom: 26px;
+            }
+        }
+
+    }
+
+}
+
+.tpae_list_cov_main.theplus-skeleton {
+
+    .tpae_text_field,
+    .tpae-in-sec-heading,
+    .theplus_text_info,
+    .tpae_ctm_drpdwn_header,
+    .tpae-category-btn,
+    .tpae-purple-common-btn,
+    .tpae-main-tooltip {
+        background: $skeleton_bg;
+        animation: $animation;
+        color: transparent !important;
+        pointer-events: none;
+        border: none !important;
+
+        img,
+        svg {
+            display: none;
+        }
+
+    }
+}
+
+@media (max-width: 1024px) {
+    .tpae_list_cov_main .tpae-widget-categories {
+        top: 107px;
+    }
+}
+
+@media (max-width: 782px) {
+    .tpae_list_cov_main .tpae-widget-categories {
+        top: 120px;
+    }
+}
+
+@media (max-width: 600px) {
+    .tpae_list_cov_main .tpae-widget-categories {
+        top: 75px;
+    }
+}

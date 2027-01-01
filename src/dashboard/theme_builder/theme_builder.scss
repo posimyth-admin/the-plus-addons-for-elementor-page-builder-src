@@ -1,0 +1,113 @@
+/* Theme Builder tab, before Nexter Extension is active.
+   The page frame, title bar and category tabs are the dashboard's own (the
+   Widgets page's .nxt_blocks_bar / .nxt_cate_tabs). This file adds only the
+   intro line and the starter cards. Every value is a --nx-* / --nxt-* token. */
+
+/* ---- Intro and grid ------------------------------------------------------ */
+.tpae_tb_page .nxt_page_body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--nx-space-4);
+}
+.tpae-ds .tpae_tb_intro {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.tpae-ds .tpae_tb_intro__title {
+	margin: 0;
+	font-size: var(--nx-body-size);
+	font-weight: var(--nx-weight-semibold);
+	color: var(--nx-text);
+}
+
+.tpae-ds .tpae_tb_intro .nx-caption {
+	margin: 0;
+}
+
+.tpae-ds .tpae_tb_grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: var(--nx-space-4);
+}
+
+/* ---- Cards --------------------------------------------------------------- */
+.tpae-ds .nx-card.tpae_tb_card {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	transition: box-shadow var(--nx-dur) var(--nx-ease), border-color var(--nx-dur) var(--nx-ease);
+}
+
+.tpae-ds .nx-card.tpae_tb_card:hover {
+	border-color: var(--nx-border-hover);
+	box-shadow: var(--nx-shadow-sm);
+}
+
+.tpae-ds .tpae_tb_card__preview {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-bottom: 1px solid var(--nx-border);
+	border-radius: var(--nx-radius-xl) var(--nx-radius-xl) 0 0;
+	background: var(--nx-bg-muted);
+	cursor: pointer;
+}
+
+.tpae-ds .tpae_tb_card__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	object-fit: cover;
+}
+
+.tpae-ds .tpae_tb_card__edit {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--nx-surface-overlay);
+	opacity: 0;
+	transition: opacity var(--nx-dur) var(--nx-ease);
+}
+
+.tpae-ds .tpae_tb_card__preview:hover .tpae_tb_card__edit,
+.tpae-ds .tpae_tb_card__preview:focus-visible .tpae_tb_card__edit,
+.tpae-ds .tpae_tb_card__preview:disabled .tpae_tb_card__edit {
+	opacity: 1;
+}
+
+.tpae-ds .tpae_tb_card__preview:focus-visible {
+	outline: none;
+	box-shadow: inset var(--nx-focus-ring);
+}
+
+.tpae-ds .tpae_tb_card__preview:disabled {
+	cursor: progress;
+}
+
+.tpae-ds .tpae_tb_card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--nx-space-2);
+	padding: var(--nx-space-3) var(--nx-space-4) var(--nx-space-4);
+}
+
+.tpae-ds .tpae_tb_card__body .nx-caption {
+	margin: 0;
+}
+
+.tpae-ds .tpae_tb_card__name {
+	min-height: var(--nx-ctrl-h-sm);
+	display: flex;
+	align-items: center;
+	font-weight: var(--nx-weight-medium);
+	color: var(--nx-text);
+}

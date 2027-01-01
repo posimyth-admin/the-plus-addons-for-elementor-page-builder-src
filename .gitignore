@@ -1,0 +1,8 @@
+
+node_modules/
+.DS_Store
+.claude/
+reports/
+.github/
+reports-of-automation/
+wp-cli.phar

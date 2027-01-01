@@ -1,0 +1,70 @@
+@import "../../style/global.scss";
+
+.tpae_network_offline_cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: calc(100vh - 150px);
+    background-color: $theplus_white;
+    border-radius: 8px;
+    box-sizing: border-box;
+    padding: 40px 20px;
+
+    .tpae_network_offline_inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        max-width: 420px;
+        gap: 12px;
+    }
+
+    .tpae_network_offline_icon {
+        color: $theplus_purple;
+        margin-bottom: 10px;
+    }
+
+    .tpae_network_offline_heading {
+        font-family: $theplus_font_family;
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 600;
+        color: $theplus_black;
+        margin: 0;
+    }
+
+    .tpae_network_offline_text {
+        font-family: $theplus_font_family;
+        font-size: 14px;
+        line-height: 21px;
+        font-weight: 400;
+        color: $theplus_gray_primary_normal;
+        margin: 0;
+    }
+
+    .tpae_network_offline_retry {
+        font-family: $theplus_font_family;
+        font-size: 14px;
+        line-height: 16px;
+        font-weight: 500;
+        color: $theplus_white;
+        background-color: $theplus_purple;
+        border: none;
+        border-radius: 5px;
+        padding: 12px 28px;
+        margin-top: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease-in-out;
+
+        &:hover {
+            background-color: $theplus_purple_dark;
+        }
+
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+}

@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<ruleset name="The Plus Addons for Elementor (Free)">
+
+	<description>
+		WordPress Coding Standards for The Plus Addons for Elementor (Free).
+
+		This is a RULESET, not a licence to run phpcbf over the tree. Measured on
+		2026-09-08: the stock `WordPress` standard reports 33,512 errors here, and
+		phpcbf offers to fix 32,162 of them automatically. A blanket auto-fix of
+		that size cannot be reviewed, which is the whole point of issue #666.
+
+		So the formatting families are switched OFF and the DEFECT families are left
+		on. What remains is worth reading. CI runs this against CHANGED FILES ONLY,
+		so new and edited code is held to the standard while the existing backlog is
+		paid down deliberately, one family at a time.
+
+		With the formatting families off, this file reports 1,044 errors and 397
+		warnings across 229 Free files - a 97% cut in volume with every defect
+		family still on. The top entries are 268 unprefixed globals, 213 unescaped
+		outputs and 63 missing nonce checks: a backlog worth working, not noise.
+
+		Re-enable an excluded family when someone is ready to own that diff. Each
+		exclusion below says what it costs.
+	</description>
+
+	<file>.</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<rule ref="WordPress">
+
+		<!--
+			WHITESPACE AND LAYOUT. Together these are ~29,000 of the ~33,512 and
+			every one is auto-fixable, so they would drown the signal without
+			catching a single defect. Cost of excluding: indentation and spacing
+			stay inconsistent until someone runs phpcbf deliberately, per family,
+			with a human reading the diff.
+		-->
+		<exclude name="Generic.WhiteSpace"/>
+		<exclude name="Squiz.WhiteSpace"/>
+		<exclude name="WordPress.WhiteSpace"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature"/>
+		<exclude name="Squiz.Functions.FunctionDeclarationArgumentSpacing"/>
+		<exclude name="Squiz.ControlStructures.ControlSignature"/>
+		<exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+		<exclude name="WordPress.Arrays"/>
+		<exclude name="NormalizedArrays.Arrays.ArrayBraceSpacing"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="Universal.WhiteSpace"/>
+		<exclude name="PSR2.ControlStructures"/>
+
+		<!--
+			DOC BLOCKS. Real debt, but adding 3,000 doc blocks by hand is its own
+			project and blocks nothing today.
+		-->
+		<exclude name="Squiz.Commenting"/>
+		<exclude name="Generic.Commenting"/>
+
+		<!--
+			STYLE-ONLY NAMING. Yoda conditions and camelCase locals are house style,
+			not defects, and both are pervasive in legacy files. Excluded so a
+			genuine finding is never lost in 979 of these.
+		-->
+		<exclude name="WordPress.PHP.YodaConditions"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+
+		<!-- Widget files are named for the widget they register, not the class. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<!--
+		Kept, and the reason each one is here.
+
+		WordPress.Security.*        unescaped output, unsanitised input, missing
+		                            nonces. 213 EscapeOutput findings on Free today
+		                            - this is the same class of defect the 6.5.2
+		                            security batch has been closing by hand.
+		WordPress.DB.*              unprepared SQL and direct queries.
+		WordPress.WP.*              deprecated core calls, wrong i18n usage,
+		                            alternatives to raw PHP functions.
+		PrefixAllGlobals            a new unprefixed global is a collision waiting
+		                            to happen in a plugin loaded beside hundreds.
+	-->
+
+	<!--
+		KNOWN FALSE POSITIVE, read the EscapeOutput report with this in mind.
+
+		Most of the 213 EscapeOutput findings on Free are
+		`echo $this->get_render_attribute_string( ... )` or a variable built from
+		it. Elementor returns a fully-built, already-escaped attribute run there,
+		and echoing it raw is correct. tp_table.php alone accounts for 51, of
+		which 30 are literally that call and the rest are $toolbox / $head[] /
+		$row[] variables assembled from it plus esc_attr().
+
+		"Fixing" one is NOT harmless: wrapping a pre-built attribute string in
+		esc_attr() CORRUPTS it. That bug shipped and was fixed in 5fd3bfa8
+		("Stop esc_attr() mangling pre-built attribute strings in four widgets").
+
+		This cannot be configured away. WPCS's customAutoEscapedFunctions matches
+		plain function calls only, not method calls, so adding
+		get_render_attribute_string to it changes nothing - measured on
+		tp_table.php: 51 findings before, 51 after. The property is therefore NOT
+		set here, because config that does nothing is worse than no config.
+
+		Triage rule: a finding whose expression traces back to
+		get_render_attribute_string() or esc_*() is noise. One that echoes a
+		widget setting, post field or request value directly is real.
+	-->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="tpebl"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<!--
+				No bare "tp": WPCS rejects prefixes shorter than four characters
+				("The 'tp' prefix is too short"), and it would fire on every file.
+				The longer prefixes below cover the same symbols.
+			-->
+			<property name="prefixes" type="array">
+				<element value="tpae"/>
+				<element value="theplus"/>
+				<element value="l_theplus"/>
+			</property>
+		</properties>
+	</rule>
+
+	<config name="minimum_wp_version" value="6.0"/>
+
+</ruleset>

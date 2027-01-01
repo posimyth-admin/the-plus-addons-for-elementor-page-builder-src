@@ -1,0 +1,48 @@
+<?php
+/**
+ * Get Images Here
+ *
+ * @package ThePlus
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+if ( 'repeater' === $selct_source ) {
+	$tsize = '';
+	if ( $img_id ) {
+		$featured_image = tpae_get_image_render( $img_id, $tsize );
+	} elseif ( ! empty( $tmImage['url'] ) ) {
+		$image_alt      = ! empty( $tmImage['alt'] ) ? $tmImage['alt'] : $tm_title;
+		$featured_image = '<img src="' . esc_url( $tmImage['url'] ) . '" alt="' . esc_attr( $image_alt ) . '">';
+	} else {
+		$featured_image = l_theplus_get_thumb_url();
+		$featured_image = '<img src="' . esc_url( $featured_image ) . '" alt="' . esc_attr( $tm_title ) . '">';
+	}
+} else {
+	global $post;
+	$postid = get_the_ID();
+
+	$featured_image_url = wp_get_attachment_url( get_post_thumbnail_id( get_the_ID() ) );
+
+	if ( ! empty( $featured_image_url ) ) {
+		if ( 'grid' === $layout ) {
+			$featured_image = tpae_get_image_render( get_the_ID(), 'tp-image-grid', array(), 'post' );
+		} elseif ( 'masonry' === $layout ) {
+			$featured_image = tpae_get_image_render( get_the_ID(), 'full', array(), 'post' );
+		} else {
+			$featured_image = tpae_get_image_render( get_the_ID(), 'full', array(), 'post' );
+		}
+	} else {
+		$featured_image = l_theplus_get_thumb_url();
+		$featured_image = '<img width="600" height="600" src="' . esc_url( $featured_image ) . '" data-src="' . esc_url( $featured_image ) . '" class="tp-lazyload" alt="' . esc_attr( get_the_title() ) . '">';
+	}
+}
+
+?>
+
+<div class="team-profile">
+	<span class="thumb-wrap"><?php echo tpae_kses_lazy_image( $featured_image ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by tpae_kses_lazy_image(). ?></span>
+	<div class="tp-image-overlay"></div>
+</div>

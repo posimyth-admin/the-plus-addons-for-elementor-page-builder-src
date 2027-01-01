@@ -1,0 +1,41 @@
+# Files & folders excluded from the distributed plugin zip (wp dist-archive).
+# Do NOT add: build/ (compiled React strings), languages/, assets/.
+.git
+.github
+scripts
+# Dashboard sources and their build tooling: the plugin runs from build/ only.
+# wp.org requires readable source for build/, so these files must be in the public
+# repository linked in the "Source Code" section of readme.txt for every release:
+# https://github.com/posimyth-admin/the-plus-addons-for-elementor-page-builder-src
+src
+design-system
+package.json
+package-lock.json
+webpack.config.js
+.phpcs.xml
+.gitlab
+.circleci
+.claude
+.cursor
+.vscode
+.idea
+.gitignore
+.gitattributes
+.distignore
+wp-cli.phar
+landing-page.html
+node_modules
+reports
+*.map
+*.log
+error_log
+debug.log
+.DS_Store
+Thumbs.db
+RELEASE-CHECKLIST.md
+reports-of-automation
+modules/ability/core-elementor/angie/README.md
+CLAUDE.md
+AGENTS.md
+ORPHAN-ASSETS.md
+.playwright-mcp

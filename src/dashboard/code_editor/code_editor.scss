@@ -1,0 +1,156 @@
+@import "../../style/global.scss";
+
+.tpae_cstm_css_js_inn_main {
+    .tpae_custome_code_cover {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        background-color: $theplus_white;
+        padding: 25px;
+        border-radius: 8px;
+        margin-top: 25px;
+    }
+    .ace_print-margin{
+        visibility: hidden !important;
+    }
+
+    .custom_css_editor {
+        .ace_gutter {
+            background: #051525;
+            color: #727272;
+            border-right: none;
+        }
+
+        .ace_content {
+            color: #FFFFFF;
+        }
+    }
+
+    .custom_js_editor {
+        .ace_gutter {
+            background: #051525;
+        }
+    }
+
+    .tpae_custom_infobox_cover {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 15px;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 6px;
+        border-left: 6px solid #6c5cff;
+        background-color: #ffffff;
+
+        .tpae_info_content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tpae-logo-cover {
+            background: $theplus_purple_gradient;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+    }
+
+    .tpae_warning_text {
+        color: $theplus_gray_secondary_dark;
+
+        &.tpae_sec_h {
+            font-weight: 600;
+            margin: 0;
+        }
+    }
+
+    .tpae-label-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .tpae-in-hint-nexter{
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 12px;
+        line-height: 22px;
+        font-weight: 500;
+        color: #727272;
+        margin: 0;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .tpae-move-affect {
+        animation: skew-x-shakeng 1s;
+        animation-iteration-count: 3; /* Run 3 times */
+        animation-fill-mode: forwards; /* Retain final state */
+    }
+    
+    @keyframes skew-x-shakeng {
+        0% { transform: skewX(-10deg); }
+        5% { transform: skewX(10deg); }
+        10% { transform: skewX(-10deg); }
+        15% { transform: skewX(10deg); }
+        20% { transform: skewX(0deg); }
+        100% { transform: skewX(0deg); }
+    }
+
+    .tpae-editor-inner-cn {
+        padding-top: 5px;
+        background-color: #141414;
+        border-radius: 5px;
+
+        #ace-editor {
+            border: none !important;
+        }
+    }
+
+    .tpae-main-tooltip {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .theplus_text_tooltip {
+            position: absolute;
+            bottom: 32px;
+            visibility: hidden;
+            width: max-content;
+            background-color: $theplus_black;
+            color: $theplus_white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px 8px;
+            z-index: 99;
+            margin: 0;
+            transition: 0.3s linear;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                margin-left: -5px;
+                border-width: 5px;
+                border-style: solid;
+                border-color: black transparent transparent transparent;
+            }
+
+        }
+
+        &:hover {
+            .theplus_text_tooltip {
+                visibility: visible;
+                bottom: 22px;
+            }
+        }
+
+    }
+
+}

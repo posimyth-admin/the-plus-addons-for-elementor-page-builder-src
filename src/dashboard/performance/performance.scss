@@ -1,0 +1,92 @@
+@import "../../style/global.scss";
+
+.theplus_performance_cover_main {
+
+    .theplus_performance_content_cover {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 25px;
+        background-color: $theplus_white;
+        border-radius: 8px;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 20px;
+        position: relative;
+
+        .tpae_ctm_drpdwn_header label {
+            color: $theplus_dark_blk;
+        }
+    }
+
+    .tpae_asset_cover {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+        row-gap: 10px;
+
+        .tpae_performance_heading {
+            display: flex;
+            gap: 5px;
+        }
+
+    }
+
+    .tpae_asset_cover .tpae_save_tag {
+        align-items: center;
+        color: #1ecb2b;
+        -moz-column-gap: 3px;
+        column-gap: 3px;
+        display: flex;
+        font-size: 10px;
+        padding: 3px 8px;
+        border: 1px solid #1ecb2b;
+        border-radius: 5px;
+        box-sizing: border-box;
+        cursor: pointer;
+        font-weight: 500;
+        height: -moz-fit-content;
+        height: fit-content;
+        line-height: 16px;
+        width: -moz-fit-content;
+    }
+
+    .tpae_head_tgl_btn_grp {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 25px;
+        width: fit-content;
+    }
+}
+
+
+.theplus_performance_cover_main.theplus-skeleton {
+
+    .tpae-in-sec-heading.theplus_top_sec_title,
+    .tpae-ghost-btn,
+    .tpae_field_dropdown .tpae_ctm_drpdwn_header,
+    .theplus_text_info {
+
+        background: $skeleton_bg;
+        animation: $animation;
+        border-radius: 4px;
+        color: transparent;
+        pointer-events: none;
+        border: none;
+
+        img {
+            visibility: hidden;
+        }
+
+        label {
+            color: transparent;
+        }
+
+    }
+
+}

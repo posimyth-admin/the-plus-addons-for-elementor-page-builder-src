@@ -1,0 +1,1384 @@
+/* ============================================================
+   Dashboard shell - the Nexter dashboard's, with TPAE's containers.
+
+   Two floating panels on an even 8px gutter: the sidebar and the main panel.
+   The shell owns the viewport and each panel scrolls internally, so a
+   screen's sticky header pins against the panel rather than the page.
+
+   Everything a screen is built from - nav rows, page head, cards, the side
+   panel, form layout - comes from nexter-shell.generated.scss, lifted whole
+   from Nexter. What is here is only what that file takes for granted: the
+   tokens the Nexter UI package would have supplied, the three containers,
+   and the bare layout of the package's nav markup.
+   ============================================================ */
+
+:root {
+	--nxt-shell-pad: 8px;
+	--nxt-shell-gap: 8px;
+	/* The main panel's horizontal inset. Every row inside applies it. */
+	--nxt-panel-pad: var(--nx-space-5);
+	--nxt-logo-h: 30px;
+	/* 16px above and below a 30px logo, plus the 1px rule under it. Both the
+	   sidebar header and the main panel's title row are this tall. */
+	--nxt-titlebar-h: calc(var(--nx-space-4) * 2 + var(--nxt-logo-h) + 1px);
+	/* The one column every sparse screen sits in (NxPage's `narrow`), so a
+	   page of two cards is the same width as a page of one form. */
+	--nxt-page-narrow-w: 800px;
+	/* Right-hand control column in a settings row (components/nx-settings.jsx):
+	   one width for every select and short input so they line up down a card. */
+	--nxt-setting-ctrl-w: 260px;
+	--nxt-setting-ctrl-w-wide: 380px;
+	--nxt-search-w: 220px;
+	--nxt-select-w: 116px;
+	--nxt-panel-w: 356px;
+	/* The side panel's wide variant, for long structured forms. */
+	--nxt-panel-w-wide: 520px;
+	/* mirrored by TRANSITION_MS in components/nx-side-panel.jsx */
+	--nxt-panel-dur: .28s;
+	--nxt-route-dur: .22s;
+	--nxt-shell-radius: var(--nx-radius-xl);
+	--nxt-admin-bar: 32px;
+
+	/* The Nexter UI package's tokens the shell rules read. TPAE does not ship
+	   that package, so the values it resolves to are declared here; the brand
+	   ones point at this plugin's ramp. */
+	--nxp-color-bg: #ffffff;
+	--nxp-bg: #ffffff;
+	--nxp-color-border: #d1d1d6;
+	--nxp-color-text: #1a1a1a;
+	--nxp-color-text-muted: #666666;
+	--nxp-color-text-faint: #767676;
+	--nxp-color-success-subtle: #e7ffe7;
+	--nxp-color-success-dark: #0a842a;
+	--nxp-color-error-subtle: #fff2ef;
+	--nxp-color-error-dark: #d12d37;
+	--nxp-color-primary: var(--nx-brand-600);
+	--nxp-wash-active: var(--nx-brand-50);
+	--nxp-radius-md: 8px;
+	--nxp-font-family-sans: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+@media screen and (max-width: 782px) {
+	:root { --nxt-admin-bar: 46px; }
+}
+
+/* WordPress pads #wpcontent on the left only and #wpbody-content on the
+   bottom; zero both so all four gutters match. */
+.toplevel_page_theplus_welcome_page #wpcontent { padding-left: 0; }
+.toplevel_page_theplus_welcome_page #wpbody-content { padding-bottom: 0; }
+.toplevel_page_theplus_welcome_page #wpfooter { display: none; }
+.toplevel_page_theplus_welcome_page #theplus-app { margin-left: 0; align-items: stretch; }
+
+/* A long admin menu makes the page itself scroll, and the shell - one window
+   tall - scrolled away with it, leaving grey below the panels. Pinned
+   instead: its two wrappers step out of the box tree so the sticky shell is
+   measured against #wpbody, which runs the menu's full height. */
+.toplevel_page_theplus_welcome_page #wpbody-content,
+.toplevel_page_theplus_welcome_page #theplus-app { display: contents; }
+
+/* wp-admin notices are hidden on the app route, as on Nexter's. They remain
+   on WordPress's own screens. */
+.toplevel_page_theplus_welcome_page .notice,
+.toplevel_page_theplus_welcome_page .fs-notice,
+.toplevel_page_theplus_welcome_page .notice.tpae-notice-show {
+	display: none !important;
+}
+
+/* ---- The shell --------------------------------------------------------- */
+.theplus_dashboard_main_cover.tpae-ds {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	/* dvh, not vh: 100vh ignores browser chrome that is on screen, overshoots
+	   and leaves a strip below the panels. */
+	height: calc(100dvh - var(--nxt-admin-bar));
+	padding: var(--nxt-shell-pad);
+	overflow: hidden;
+	position: sticky;
+	top: var(--nxt-admin-bar);
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	user-select: auto;
+
+	*,
+	*::before,
+	*::after { box-sizing: border-box; }
+
+	/* The row is positioned rather than flowed, so whatever else a route
+	   renders beside it cannot steal height from the bottom gutter. */
+	> .tpae_main_cover {
+		position: absolute;
+		inset: var(--nxt-shell-pad);
+		display: flex;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		align-items: stretch;
+		gap: var(--nxt-shell-gap);
+		width: calc(100% - (var(--nxt-shell-pad) * 2));
+		max-width: none;
+		min-height: 0;
+	}
+
+	/* Neither panel pads itself: the sidebar's logo header and the main
+	   panel's title row both have to run edge to edge. */
+	.theplus_navbox_cover,
+	.tpae_dash_inner_main_cover {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		min-height: 0;
+		padding: 0;
+		margin: 0;
+		border-radius: var(--nxt-shell-radius);
+		border: 1px solid var(--nxp-color-border);
+		background: var(--nxp-color-bg);
+		overflow-x: hidden;
+		overflow-y: auto;
+		box-shadow: none;
+		position: relative;
+		top: auto;
+	}
+
+	.theplus_navbox_cover {
+		flex: 0 0 260px;
+		width: 260px;
+		gap: 8px;
+	}
+
+	.tpae_dash_inner_main_cover {
+		flex: 1 1 auto;
+		width: auto;
+		min-width: 0;
+		gap: 8px;
+	}
+
+	> .tpae_main_cover.tpae_hide_menu .theplus_navbox_cover { display: none; }
+}
+
+/* ---- Nav markup --------------------------------------------------------
+   Nexter's nav is rendered by its UI package. TPAE writes the same markup by
+   hand, so the layout the package would have supplied is stated here; the
+   metrics that make it the dashboard's sidebar follow in the generated file.
+   ----------------------------------------------------------------------- */
+.nxtext_navigation_cover {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	position: relative;
+}
+
+.nxp-nav {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	font-family: var(--nxp-font-family-sans);
+	font-size: 14px;
+}
+
+.nxp-nav__logo-strip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	flex: none;
+}
+
+.nxp-nav__logo-wrap {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+
+.nxp-nav__cover {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0%;
+	min-height: 0;
+	/* the list scrolls under the pinned logo header */
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding-bottom: 12px;
+}
+
+.nxp-nav__item-wrap {
+	display: flex;
+	margin: 0;
+	padding: 0;
+}
+
+.nxp-nav__link {
+	position: relative;
+	text-decoration: none;
+	cursor: pointer;
+	outline: none;
+	box-shadow: none;
+	font-family: inherit;
+}
+
+.nxp-nav__link:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.nxp-nav__link:focus-visible {
+	box-shadow: var(--nx-focus-ring);
+}
+
+.nxp-nav__section-label {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .8px;
+	text-transform: uppercase;
+	color: var(--nxp-color-text-muted);
+}
+
+.nxp-nav__divider {
+	height: 1px;
+	background-color: var(--nxp-color-border);
+}
+
+/* A short window - 1920x1080 at 125% scaling leaves about 760px - ran the
+   menu 30px past the panel, so the licence item and version line needed a
+   scroll. Tighter spacing between the rows, not smaller rows: the 36px click
+   targets stay. Taller windows are unchanged. */
+@media (max-height: 820px) {
+	.tpae-ds .theplus_navbox_cover .nxp-nav--dashboard .nxp-nav__inner {
+		gap: 3px;
+	}
+
+	.tpae-ds .nxp-nav--dashboard .nxp-nav__section-label {
+		padding-top: 8px;
+	}
+
+	.tpae-ds .nxp-nav--dashboard .nxp-nav__divider {
+		margin-block: 6px;
+	}
+}
+
+.nxp-nav__mobile-menu { display: none; }
+
+.nxp-nav__mobile-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--nx-radius-lg);
+	background: none;
+	color: var(--nxp-color-text-muted);
+	cursor: pointer;
+}
+
+/* A site that re-brands the plugin uploads a full logo rather than a square
+   mark, so it is sized by height and no wordmark is printed beside it. */
+.tpae-nav__brandlogo {
+	display: block;
+	height: var(--nxt-logo-h);
+	width: auto;
+	max-width: 200px;
+	object-fit: contain;
+}
+
+/* A text skeleton (NxSkelText): a bar on the line of the element the text
+   will fill, so the line keeps its height. 0.8em reads as a line of text at
+   any size; the default 12px of .nx-skeleton would not. */
+.nx-skeleton.tpae_skel_text {
+	display: inline-block;
+	max-width: 100%;
+	height: 0.8em;
+	vertical-align: middle;
+	border-radius: var(--nx-radius-xs);
+}
+
+/* Custom CSS & JS while the saved code loads: the editor's own height. */
+.nxt_code_card .nxt_code_skel {
+	display: block;
+	width: 100%;
+	height: 320px;
+	border-radius: 0;
+}
+
+/* Performance while the cache method loads: the dropdown's place (its
+   explanation is a text skeleton). Here, not in performance.scss, which
+   nothing imports. */
+.nxt_panel_card .nxt_asset_skel_select {
+	width: 100%;
+	height: var(--nx-ctrl-h-md);
+}
+
+/* Version and the link to Site Health, under the last nav item. */
+.tpae-nav__meta {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px 0;
+	font-size: var(--nx-caption-2-size);
+	line-height: var(--nx-caption-2-lh);
+	letter-spacing: var(--nx-caption-2-ls);
+	color: var(--nxp-color-text-faint);
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover { color: var(--nxp-color-text); }
+		&:focus { box-shadow: none; outline: none; }
+		&:focus-visible { border-radius: var(--nx-radius-sm); box-shadow: var(--nx-focus-ring); }
+	}
+}
+
+/* ---- Page markup --------------------------------------------------------
+   NxPage's Nexter original leans on the package's flex utilities; here the
+   page classes carry that layout themselves.
+   ----------------------------------------------------------------------- */
+.nxt_page {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+}
+
+.nxt_page_title,
+.nxt_page_titlebar h3 {
+	font-family: var(--nxp-font-family-sans);
+	font-size: 16px;
+	line-height: 18px;
+	font-weight: 500;
+	color: var(--nxp-color-text);
+}
+
+@import "./nexter-shell.generated";
+@import "./nexter-blocks.generated";
+@import "./nexter-templates.generated";
+
+/* ---- After the lift -----------------------------------------------------
+   Corrections that have to come later in the cascade than the lifted rules.
+   ----------------------------------------------------------------------- */
+
+/* Nexter's title bar is matched with two classes to out-rank its package's
+   section cover; ours has no such competitor, but keeps the same shape. */
+.nxt_page .nxt_page_titlebar {
+	background: var(--nx-surface);
+}
+
+/* The package's link button: brand text, no underline until hovered. */
+.nxt_textlink {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+	font-family: var(--nxp-font-family-sans);
+	font-size: 14px;
+	line-height: 14px;
+	font-weight: 500;
+	color: var(--nxp-color-primary);
+	text-decoration: none;
+
+	&:hover { color: var(--nx-brand-700); text-decoration: underline; }
+	&:focus { box-shadow: none; outline: none; color: var(--nxp-color-primary); }
+	&:focus-visible { box-shadow: var(--nx-focus-ring); }
+}
+
+/* ---- White Label form ---------------------------------------------------
+   The Nexter screen builds this from the package's Container: a padded white
+   surface holding one-column grids of fields, with the upgrade notice laid
+   over it when the plan does not include it.
+   ----------------------------------------------------------------------- */
+.nxt_wl_form {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	padding: 20px;
+	border-radius: 8px;
+	background-color: var(--nxp-color-bg);
+}
+
+.nxt_wl_fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	width: 100%;
+}
+
+.nxt_wl_fields .nx-input,
+.nxt_wl_fields .nx-textarea {
+	width: 100%;
+}
+
+.nxt_wl_upload__text {
+	font-size: var(--nx-body-size);
+	line-height: var(--nx-body-lh);
+	color: var(--nx-text);
+}
+
+.nxt_wl_upload__thumb {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--nx-radius-md);
+	object-fit: contain;
+	background: var(--nx-bg-muted);
+}
+
+.nxt_wl_upload__name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The upload zone is a button here - it opens the media library rather than
+   taking a dropped file - so the button's own chrome is cleared. */
+button.nx-upload {
+	border: 0;
+	padding: 0;
+	font: inherit;
+	text-align: inherit;
+}
+
+button.nx-upload:focus-visible {
+	box-shadow: var(--nx-focus-ring);
+}
+
+/* ---- Listing --------------------------------------------------------------
+   One card per listing type. The switch in the head is on/off; switched on,
+   the card opens to the two places the post type can come from and the
+   fields that source needs. Off, the card closes to its head and quietens.
+   ----------------------------------------------------------------------- */
+.nxt_listing_stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--nx-space-4);
+}
+
+.nxt_listing_card {
+	gap: 0;
+	padding: 0;
+	transition: border-color var(--nx-dur) var(--nx-ease), background-color var(--nx-dur) var(--nx-ease);
+}
+
+.nxt_listing_card__head {
+	display: flex;
+	align-items: center;
+	gap: var(--nx-space-4);
+	padding: var(--nx-space-5);
+}
+
+.nxt_listing_card__heading {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.nxt_listing_card__title {
+	margin: 0;
+	font-size: var(--nx-title-3-size);
+	line-height: var(--nx-title-3-lh);
+	font-weight: var(--nx-weight-semibold);
+	color: var(--nx-text);
+}
+
+.nxt_listing_card__desc {
+	margin: 0;
+	font-size: var(--nx-body-size);
+	line-height: var(--nx-body-lh);
+	color: var(--nx-text-muted);
+}
+
+/* While the post types load: a pill the size of the switch (the status
+   line is a text skeleton). */
+.nxt_listing_card .nxt_listing_skel_switch {
+	flex: none;
+	width: 42px;
+	height: 24px;
+	border-radius: var(--nx-radius-full);
+}
+
+/* Off: the card stays in the list but steps back. */
+.nxt_listing_card.is-off {
+	background: var(--nx-surface-hover);
+	box-shadow: none;
+}
+
+.nxt_listing_card.is-off .nxt_feature__icon {
+	color: var(--nx-text-tertiary);
+	box-shadow: none;
+}
+
+.nxt_listing_card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--nx-space-5);
+	padding: var(--nx-space-5);
+	border-top: 1px solid var(--nx-border-subtle);
+	animation: nxt-listing-open var(--nx-dur) var(--nx-ease-out);
+}
+
+@keyframes nxt-listing-open {
+	from { opacity: 0; translate: 0 -4px; }
+}
+
+.nxt_listing_sources {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--nx-space-3);
+}
+
+.nxt_listing_source {
+	align-items: flex-start;
+}
+
+.nxt_listing_source .nx-radio__box {
+	margin-top: 2px;
+}
+
+.nxt_listing_source__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.nxt_listing_source__label {
+	font-weight: var(--nx-weight-medium);
+	color: var(--nx-text);
+}
+
+.nxt_listing_fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--nx-space-5);
+}
+
+.nxt_listing_fields .nx-input {
+	width: 100%;
+}
+
+@media (max-width: 782px) {
+	.nxt_listing_sources {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nxt_listing_card__body { animation: none; }
+}
+
+/* ---- Tooltips ------------------------------------------------------------
+   Drawn on the page by NxTip (components/nx-form.jsx), fixed to the window,
+   so no scrolling body can clip them; NxTip places and clamps the box.
+   ----------------------------------------------------------------------- */
+.nx-tip-float {
+	position: fixed;
+	z-index: 100000;
+	display: block;
+	pointer-events: none;
+}
+
+.nx-tip-float .nx-tip-float__tip {
+	display: block;
+	width: max-content;
+	max-width: 280px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-align: left;
+	animation: nx-tip-in var(--nx-dur) var(--nx-ease-out);
+}
+
+.nx-tip-float .nx-tip-float__tip.is-top    { transform-origin: 50% 100%; }
+.nx-tip-float .nx-tip-float__tip.is-bottom { transform-origin: 50% 0; }
+
+@keyframes nx-tip-in {
+	from { opacity: 0; transform: scale(.94); filter: blur(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nx-tip-float .nx-tip-float__tip { animation: none; }
+}
+
+/* ---- Widgets and Extensions ---------------------------------------------
+   The Nexter Blocks screen. Its bar, tabs, scan control and cards come from
+   nexter-blocks.generated.scss; what is here is the package layout its
+   category blocks were built from, and the parts TPAE adds.
+   ----------------------------------------------------------------------- */
+
+/* "Disable All [switch] Enable All" in the title bar */
+.nxt_head_toggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.nxt_head_toggle__label {
+	font-family: var(--nxp-font-family-sans);
+	font-size: 14px;
+	line-height: 18px;
+	font-weight: 500;
+	letter-spacing: -.14px;
+	color: var(--nxp-color-text);
+}
+
+.nxt_cats {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	width: 100%;
+}
+
+.nxt_cat {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: 100%;
+	padding: 0 0 20px;
+	border-bottom: 1px solid var(--nxp-color-border);
+}
+
+/* The category's own switch is TPAE's; it sits at the far end of the row
+   the Nexter heading and count occupy. */
+.nxt_cat__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.nxt_cat__heading {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.nxt_cat__title {
+	margin: 0;
+	padding: 0;
+	font-family: var(--nxp-font-family-sans);
+	font-size: 16px;
+	line-height: 18px;
+	font-weight: 500;
+	letter-spacing: -.24px;
+	color: var(--nxp-color-text);
+}
+
+.nxt_cat__more {
+	display: flex;
+	justify-content: center;
+}
+
+/* The settings button and the switch, at the card's top-right. */
+.tpae_block_ctrls {
+	display: flex;
+	align-items: center;
+	gap: var(--nx-space-2);
+	flex: none;
+}
+
+/* TPAE's widget marks are an icon font rather than SVG, sized to the 24px
+   the block icons are drawn at. */
+.tpae_block_icon i {
+	display: block;
+	font-size: 24px;
+	line-height: 1;
+	color: currentColor;
+}
+
+/* The WDesignKit "W" is a solid shape, so it reads heavier than the line
+   icons in the same colour: a step lighter evens them out. */
+.nxt_wdesign_block_list .tpae_block_icon svg {
+	color: var(--nx-neutral-700);
+}
+
+/* Activate / Deactivate next to the key field: room on the sides and one
+   width for both labels, so the button does not change size between them
+   or while its spinner shows. */
+.tpae-ds .nxt_activate__row .nx-btn {
+	min-width: 120px;
+	padding-inline: var(--nx-space-5, 20px);
+	justify-content: center;
+}
+
+/* Licence card while loading: the key field, the button and the status
+   message at their loaded sizes. */
+.tpae-ds .nxt_activate__skel-input,
+.tpae-ds .nxt_activate__skel-btn,
+.tpae-ds .nxt_activate__skel-alert {
+	display: block;
+	height: 36px;
+	border-radius: var(--nx-radius-2lg);
+}
+
+.tpae-ds .nxt_activate__skel-input {
+	flex: 1 1 auto;
+}
+
+.tpae-ds .nxt_activate__skel-btn {
+	flex: none;
+	width: 120px;
+}
+
+.tpae-ds .nxt_activate__skel-alert {
+	height: 44px;
+}
+
+/* Each text line keeps its own line height with only a bar inside. */
+.nxt_activate[aria-busy="true"] :is(.nxt_activate__title, .nxt_section__desc, .nx-label, .nxt_activate__help) {
+	min-height: 1lh;
+}
+
+/* Widgets / Extensions card grid while loading, at the loaded sizes. */
+.tpae-ds .tpae_skel_icon {
+	display: block;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--nx-radius-2lg);
+}
+
+.tpae-ds .tpae_skel_switch {
+	display: block;
+	width: 42px;
+	height: 24px;
+	border-radius: 999px;
+}
+
+.tpae-ds .tpae_skel_count {
+	display: block;
+	width: 150px;
+	height: 22px;
+	border-radius: 999px;
+}
+
+.tpae-ds .tpae_skel_tier {
+	display: block;
+	width: 44px;
+	height: 18px;
+	border-radius: 999px;
+}
+
+.tpae-ds .tpae_skel_action {
+	display: block;
+	flex: 1 1 0;
+	height: 32px;
+	border-radius: var(--nx-radius-2lg);
+}
+
+.nxt_cats[aria-busy="true"] :is(.nxt_cat__title, .nxt_block_title) {
+	min-height: 1lh;
+}
+
+/* The loaded name line is as tall as its small badge. */
+.nxt_cats[aria-busy="true"] .nxt_block_meta {
+	min-height: 22px;
+}
+
+.nxt_cats.is-extensions[aria-busy="true"] .nxt_block_meta {
+	min-height: 20px;
+}
+
+/* A loading label on the highlighted (purple) nav item: a soft light bar
+   rather than the solid white the skeleton colour gives on brand. */
+.tpae-ds .nxp-nav__link--active .nxp-nav__label .nx-skeleton {
+	background: color-mix(in srgb, #fff 35%, transparent);
+	animation-name: none;
+	opacity: 1;
+}
+
+/* Settings while loading: each description line keeps its line height, and
+   the controls are the switch and the Configure button at their sizes. */
+.nxt_settings.is-loading .tpae_skel_line {
+	display: block;
+	min-height: 1lh;
+}
+
+.nxt_settings.is-loading :is(.nxt_settings__title, .nxt_setting__label) {
+	min-height: 1lh;
+}
+
+.nxt_settings.is-loading .nxt_setting__label-row {
+	min-height: 23px;
+}
+
+
+.tpae-ds .tpae_skel_configure {
+	display: block;
+	width: 80px;
+	height: 32px;
+	border-radius: var(--nx-radius-2lg);
+}
+
+/* More Products while loading: name and description keep their lines, the
+   external-link icon button its size. */
+.nxt_products_skel :is(.nxt_product__name, .nxt_product__desc) {
+	min-height: 1lh;
+}
+
+.tpae-ds .nxt_products_skel__link {
+	display: block;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border-radius: var(--nx-radius-md);
+}
+
+/* White Label fields while loading. */
+.tpae-ds .tpae_skel_input,
+.tpae-ds .tpae_skel_textarea {
+	display: block;
+	width: 100%;
+	height: 36px;
+	border-radius: var(--nx-radius-2lg);
+}
+
+.tpae-ds .tpae_skel_textarea {
+	height: 96px;
+}
+
+.nxt_wl_form[aria-busy="true"] .nx-label {
+	min-height: 1lh;
+}
+
+/* More Products logos are square tiles, the same size and corners as the
+   widget icon box, filled edge to edge. */
+.nxt_product__logo--square {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--nx-radius-2lg);
+	object-fit: cover;
+}
+
+/* UiChemy keeps its own logo as it ships (the one the UiChemy notice uses):
+   no crop, no corners of ours on top. */
+.nxt_product__logo--as-is {
+	border-radius: 0;
+	object-fit: contain;
+}
+
+/* The licence filter keeps Nexter's 116px select. */
+.nxt_page .nxt_blocks_bar_ctrls .nxt_tier {
+	min-width: var(--nxt-select-w);
+}
+
+.nxt_page .nxt_blocks_bar_ctrls .nxt_tier .nx-select {
+	display: inline-flex;
+	align-items: center;
+	min-width: var(--nxt-select-w);
+}
+
+.nxt_block_manage_box {
+	position: relative;
+}
+
+/* A status badge that links to the roadmap is still a badge. */
+a.nx-badge {
+	text-decoration: none;
+
+	&:hover { text-decoration: underline; }
+	&:focus { box-shadow: none; outline: none; }
+	&:focus-visible { box-shadow: var(--nx-focus-ring); }
+}
+
+/* A locked PRO widget reads as unavailable. */
+.nxt_block_manage_box.block-pro .nxt_block_title {
+	color: var(--nx-text-secondary);
+}
+
+/* ---- Templates ---------------------------------------------------------
+   Nexter's pagination is its UI package's; the same metrics, stated here.
+   ----------------------------------------------------------------------- */
+.nxp-pagination {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-family: var(--nxp-font-family-sans);
+}
+
+.nxp-pagination__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 6px;
+	border: 1px solid var(--nxp-color-border);
+	border-radius: 8px;
+	background-color: var(--nxp-color-bg);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--nxp-color-text-muted);
+	cursor: pointer;
+	transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+
+	&:hover:not(:disabled):not(.is-active) {
+		border-color: var(--nxp-color-primary);
+		color: var(--nxp-color-primary);
+	}
+
+	&:focus { outline: none; }
+	&:focus-visible { box-shadow: var(--nx-focus-ring); }
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: .5;
+	}
+
+	&.is-active {
+		border-color: var(--nxp-color-primary);
+		background-color: transparent;
+		background-image: linear-gradient(180deg, var(--nx-brand-700) 0%, var(--nx-brand-600) 100%);
+		box-shadow: 0 2px 8px 0 color-mix(in srgb, var(--nxp-color-primary) 25%, transparent);
+		font-weight: 600;
+		color: #fff;
+	}
+}
+
+/* A card's place while the kits load. */
+.nxt_wdk_skeleton {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+	border: 1px solid var(--nx-border);
+	border-radius: var(--nx-radius-xl);
+	background: var(--nx-surface);
+
+	> span {
+		display: block;
+		border-radius: 4px;
+		background: linear-gradient(90deg, var(--nx-neutral-100) 0%, var(--nx-neutral-200) 50%, var(--nx-neutral-100) 100%);
+		background-size: 200% 100%;
+		animation: nxt-shimmer 1.4s ease-in-out infinite;
+	}
+}
+
+@keyframes nxt-shimmer {
+	from { background-position: 100% 0; }
+	to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.nxt_wdk_skeleton > span { animation: none; }
+}
+
+/* TPAE's empty result names what excluded everything and offers a reset. */
+.nxt_wdk_empty {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 48px 20px;
+	text-align: center;
+	color: var(--nx-text-secondary);
+
+	p { margin: 0; }
+}
+
+.nxt_wdk_empty__title {
+	font-size: var(--nx-headline-size);
+	line-height: var(--nx-headline-lh);
+	font-weight: var(--nx-weight-medium);
+	color: var(--nx-text);
+}
+
+/* ---- Home --------------------------------------------------------------
+   Home's rules live with the screen, in dashboard/dashboard_home.scss,
+   ported from Nexter's Home.
+   ----------------------------------------------------------------------- */
+
+/* ---- Upgrade Now: Free against Pro ------------------------------------ */
+.nxt_compare {
+	padding: 0;
+	overflow: hidden;
+}
+
+.nxt_compare .nx-table th,
+.nxt_compare .nx-table td {
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+.nxt_compare__col {
+	width: 160px;
+	text-align: center;
+}
+
+/* The table's own `th { text-align: left }` outranks the rule above, which left
+   the Free / Pro headings on the left of their columns while the values under
+   them are centred. */
+.nxt_compare .nx-table .nxt_compare__col {
+	text-align: center;
+}
+
+/* Pro is the column being sold, so it carries the brand tint top to bottom. */
+.nxt_compare .nx-table .is-pro {
+	background: var(--nx-primary-subtle);
+	color: var(--nx-primary-text);
+}
+
+.nxt_compare__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	vertical-align: middle;
+
+	&.is-yes { background: var(--nx-success-subtle, #e7ffe7); color: var(--nx-success-600); }
+	&.is-no { background: var(--nx-bg-muted); color: var(--nx-text-tertiary); }
+}
+
+.nxt_compare__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 16px 20px;
+	border-top: 1px solid var(--nx-border);
+}
+
+.nxt_compare__cta {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+
+/* ---- Side panel header ---------------------------------------------------
+   The design system's `.tpae-ds .nx-iconbtn` (36px) outranks the shell's 24px
+   for the close button, so it stretched the header and left the title pinned to
+   the top with a gap only below it. Pin the button to 24px at a higher
+   specificity and centre the row, so the space above and below the title is the
+   same.
+   ----------------------------------------------------------------------- */
+.nxt_panel__head {
+	align-items: center;
+}
+
+.tpae-ds .nxt_panel__head .nxt_panel__close {
+	width: 24px;
+	height: 24px;
+}
+
+/* ---- Side panel below 1280px ----------------------------------------------
+   Nexter hides the third column below 1280px, where it would squeeze the cards
+   too far. Here that left What's New, every Settings "Configure" form and the
+   extension options with nowhere to open on laptops and tablets. Below that
+   width the panel becomes a drawer over the page instead: pinned to the right
+   edge under the admin bar, the same width as the column, never wider than the
+   screen. Clicking away and Escape still close it (components/nx-side-panel.jsx).
+   ----------------------------------------------------------------------- */
+@media (max-width: 1280px) {
+	.tpae_main_cover .nxt_shell_panel:not(:empty) {
+		display: block;
+		position: fixed;
+		top: var(--nxt-admin-bar);
+		right: 0;
+		bottom: 0;
+		z-index: 9991;
+		flex: none;
+		width: 0;
+		margin: 0;
+		padding: var(--nxt-shell-gap) 0;
+	}
+
+	.tpae_main_cover .nxt_shell_panel.is-open {
+		width: min(calc(var(--nxt-panel-w) + var(--nxt-shell-gap)), 100vw);
+		padding-right: var(--nxt-shell-gap);
+	}
+
+	.tpae_main_cover .nxt_shell_panel.is-open.is-wide {
+		width: min(calc(var(--nxt-panel-w-wide) + var(--nxt-shell-gap)), 100vw);
+	}
+
+	.tpae_main_cover .nxt_shell_panel .nxt_panel {
+		width: 100%;
+		max-width: 100%;
+		box-shadow: 0 12px 40px rgba(16, 16, 32, .18);
+	}
+}
+
+/* ---- Drag-to-scroll tabs (useDragScroll in components/nx-form.jsx) --------
+   A row of tabs that overflows can be dragged with the mouse; while it is, the
+   cursor closes to a fist and text under it is not selected.
+   ----------------------------------------------------------------------- */
+.nxt_cate_tabs:not(.is-dragging) {
+	cursor: grab;
+}
+
+.is-dragging,
+.is-dragging * {
+	cursor: grabbing !important;
+	user-select: none;
+}
+
+
+/* The panel keeps a footer slot for forms that portal their own Save into
+   it; with nothing there it takes no room. */
+.nxt_panel__foot:empty {
+	display: none;
+}
+
+/* The notification stack: bottom-right of the viewport, newest lowest. */
+.nxt_toasts {
+	position: fixed;
+	right: var(--nx-space-5);
+	bottom: var(--nx-space-5);
+	z-index: 100000;
+	display: flex;
+	flex-direction: column-reverse;
+	gap: var(--nx-space-2);
+	pointer-events: none;
+}
+
+.nxt_toasts > * {
+	pointer-events: auto;
+}
+
+/* The sidebar's edge is drawn by the shadow's hairline layer, not a border.
+   The lifted rule says so with one class; the legacy stylesheet's navbox rule
+   carries two, so it is restated at the shell's own weight. */
+.theplus_dashboard_main_cover.tpae-ds .theplus_navbox_cover {
+	overflow: hidden;
+	background: #fff;
+	border-color: #fff;
+	box-shadow: var(--nx-shadow-sidebar);
+}
+
+/* Phones: the two panels stack and the page scrolls as a document again. */
+@media (max-width: 660px) {
+	.theplus_dashboard_main_cover.tpae-ds {
+		height: auto;
+		min-height: calc(100dvh - var(--nxt-admin-bar));
+		overflow: visible;
+
+		> .tpae_main_cover {
+			position: static;
+			flex-direction: column;
+			width: 100%;
+		}
+
+		.theplus_navbox_cover,
+		.tpae_dash_inner_main_cover {
+			flex: none;
+			width: 100%;
+			height: auto;
+			overflow: visible;
+		}
+	}
+
+	.nxp-nav__mobile-menu { display: flex; }
+	.nxp-nav__cover { display: none; }
+	.nxp-nav__cover.is-open { display: flex; }
+}
+
+/* ---- Settings -------------------------------------------------------------
+   Grouped rows (components/nx-settings.jsx) in one readable column.
+   ----------------------------------------------------------------------- */
+.tpae_settings_groups {
+	display: flex;
+	flex-direction: column;
+	gap: var(--nx-space-8);
+	/* The width: auto margins in the page body's flex column would otherwise
+	   shrink the column to its content (665px), not the 800px it is meant to be. */
+	width: 100%;
+	max-width: var(--nxt-page-narrow-w);
+	min-width: 0;
+	margin-inline: auto;
+}
+
+.tpae_setting_name {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--nx-space-2);
+}
+
+.tpae_setting_name__icon {
+	display: inline-flex;
+	flex: none;
+	width: 18px;
+	height: 18px;
+	color: var(--nx-text-secondary);
+}
+
+.tpae_setting_name__icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* A panel row's name with its (i) on the same line. */
+.tpae_prow_label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--nx-space-1);
+}
+
+/* A line of help at the foot of a panel group, inset like its fields. */
+.tpae_panel_hint {
+	margin: 0;
+	padding-top: var(--nx-space-3);
+	border-top: 1px solid var(--nx-border-subtle);
+}
+
+/* ---- Widget and extension card columns ----------------------------------
+   Set by the grid's own width, not the screen's, so a folded admin menu or
+   browser zoom gets the right count. Each step keeps a card about 240-410px
+   wide - the name, PRO badge, switch and two links read well there - where
+   the screen-width ladder in nexter-shell.generated.scss let them stretch to
+   500px on a wide monitor. Four start at 1000px, low enough that a 1920
+   screen at 125% Windows scaling (1536px wide to the browser) gets four,
+   not three. The category block is the container: a grid cannot query its
+   own width. Gap 20px (--nx-space-5).
+   ----------------------------------------------------------------------- */
+.nxt_cat:has(> .nxt_feature_grid--4) {
+	container: tpae-cards / inline-size;
+}
+
+.nxt_cat .nxt_feature_grid--4 {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@container tpae-cards (min-width: 500px) {
+	.nxt_cat .nxt_feature_grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container tpae-cards (min-width: 850px) {
+	.nxt_cat .nxt_feature_grid--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container tpae-cards (min-width: 1000px) {
+	.nxt_cat .nxt_feature_grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container tpae-cards (min-width: 1484px) {
+	.nxt_cat .nxt_feature_grid--4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@container tpae-cards (min-width: 1884px) {
+	.nxt_cat .nxt_feature_grid--4 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* ---- Template card columns ---------------------------------------------
+   The same idea as the widget cards above, with wider steps since a template
+   card carries a preview image: about 290-450px a card, where the fixed three
+   across stretched them to 673px on a 2560 screen. The page body holds the
+   grid directly, so it is the container.
+   ----------------------------------------------------------------------- */
+.nxt_page_body:has(> .nxt_wdk_grid) {
+	container: tpae-templates / inline-size;
+}
+
+.nxt_page_body .nxt_wdk_grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@container tpae-templates (min-width: 600px) {
+	.nxt_page_body .nxt_wdk_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container tpae-templates (min-width: 900px) {
+	.nxt_page_body .nxt_wdk_grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container tpae-templates (min-width: 1360px) {
+	.nxt_page_body .nxt_wdk_grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container tpae-templates (min-width: 1760px) {
+	.nxt_page_body .nxt_wdk_grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+.nxt_upsell--dialog {
+    position: fixed;
+    inset: var(--nxt-admin-bar) 0 0 160px;
+    z-index: var(--nx-z-modal);
+    border-radius: 0;
+}
+
+.nxt_upsell--dialog .nxt_upsell__card {
+    animation: nxt_upsell_rise var(--nx-dur-press-in) var(--nx-ease-out);
+}
+
+@keyframes nxt_upsell_rise {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nxt_upsell--dialog .nxt_upsell__card { animation: none; }
+}
+.nxt_upsell--dialog .nxt_upsell__head {
+    padding-right: calc(var(--nx-space-5) + 28px);
+}
+
+.nxt_upsell__close {
+    position: absolute;
+    top: var(--nx-space-3);
+    right: var(--nx-space-3);
+    color: var(--nx-text-tertiary);
+}
+
+
+.folded .nxt_upsell--dialog { left: 36px; }
+@media (max-width: 960px) { .auto-fold .nxt_upsell--dialog { left: 36px; } }
+@media (max-width: 782px) { .nxt_upsell--dialog, .auto-fold .nxt_upsell--dialog, .folded .nxt_upsell--dialog { left: 0; } }
+.nxt_upsell--dialog { overflow-y: auto; text-align: left; }
+
+/* The Nexter install popup's close button. It wore the old Pro popup's
+   .nxt_pp__close, whose rules went with that popup's redesign; kept here for
+   the one popup still using it, so the X stays in the popup's top-right
+   corner rather than dropping into the flow. */
+.tpae-nexter-popup-scope .tpae-nexter-bg .tpae-model-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 9999px;
+	background: rgba(255, 255, 255, .14);
+	color: #fff;
+	cursor: pointer;
+	transition: background-color .15s ease;
+
+	&:hover { background: rgba(255, 255, 255, .24); }
+	&:focus { outline: none; box-shadow: none; }
+	&:focus-visible { box-shadow: 0 0 0 2px #fff; }
+}
+
+/* A select's menu as wide as its field. .nxt_select__menu asks for that
+   (min-width: 100%), but the design system's scoped .tpae-ds .nx-menu
+   (min-width: 200px) outranks it, so a wide field - Performance's cache
+   method - opened a 224px menu under a 774px field. The 200px floor stays
+   for narrow fields such as the Widgets "All" filter. */
+.tpae-ds .nxt_select .nxt_select__menu {
+	min-width: max(100%, 200px);
+}
+
+/* WCAG AA for small grey text: the design system's #737373 reaches only
+   4.4:1 on the near-white surfaces under badges and card captions. #6b6b6b
+   clears 4.5:1 on all of them. Light theme only; dark keeps its own ladder. */
+:root:not([data-theme="dark"]) .tpae-ds {
+	--nx-text-secondary: #6b6b6b;
+	--nx-text-muted: #6b6b6b;
+	--nx-text-placeholder: #6b6b6b;
+}

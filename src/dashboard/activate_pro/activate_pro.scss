@@ -1,0 +1,274 @@
+@import "../../style/global.scss";
+
+.tpae_activ_pro_inn_main {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    width: 100%;
+    position: relative;
+
+    .tpae_activ_pro_cover_main {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        background-color: $theplus_white;
+        border-radius: 8px;
+        padding: 25px;
+        position: relative;
+
+        .tpae_activ_key_box {
+            display: flex;
+            justify-content: flex-start;
+            column-gap: 12px;
+            align-items: center;
+        }
+
+        .tp-error-txt {
+            position: absolute;
+            display: none;
+            flex-direction: row;
+            align-items: center;
+            bottom: -23px;
+            left: 5px;
+            gap: 5px;
+
+            span {
+                color: #ee404c;
+                font-size: 14px;
+                font-weight: 500;
+            }
+        }
+
+        .tp-licence-activate-inp {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            width: 50%;
+
+            &.tp-error-msg {
+                .tpae_text_field {
+                    border-color: #D60000 !important;
+                }
+
+                .tp-error-txt {
+                    display: flex;
+                }
+            }
+        }
+
+        .tpae-in-sec-heading.skeleton-heading {
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            animation: 1.5s pulse ease-in-out;
+            height: 15px;
+        }
+
+        .tpae_text_field.skeleton-text-field {
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            animation: 1.5s pulse ease-in-out;
+            border: 0px !important;
+        }
+
+        .tpae-purple-common-btn {
+            min-width: 120px;
+            max-width: 120px;
+
+            &.key-deactive {
+                background-color: $theplus_red;
+            }
+        }
+
+        .tpae_purple_loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ffffff32;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .tpae-purple-common-btn.skeleton-btn {
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            animation: 1.5s pulse ease-in-out;
+            height: 45px;
+        }
+
+        .tpae_btm_txt {
+            font-family: $theplus_font_family;
+            font-size: 14px;
+            line-height: 16px;
+            font-weight: 500;
+            color: $theplus_gray_primary_normal;
+            margin: 0;
+            position: relative;
+
+            .theplus_para_link {
+                color: $theplus_purple;
+
+                &:hover {
+                    color: $theplus_purple_dark;
+                }
+            }
+        }
+
+        .tpae_activation_steps_cover {
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+            justify-content: flex-start;
+            z-index: 2;
+            position: relative;
+
+            ::before {
+                content: "";
+                position: absolute;
+                left: 27px;
+                top: 0;
+                width: 1px;
+                background-color: $theplus_purple;
+                height: 100%;
+                z-index: -1;
+            }
+
+            .tpae_activation_step_strip {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                column-gap: 20px;
+
+                .tpae_step_number {
+                    background-color: $theplus_nav_strip_bg_light;
+                    font-family: $theplus_font_family;
+                    font-size: 22px;
+                    line-height: 22px;
+                    font-weight: 500;
+                    width: 30px;
+                    height: 30px;
+                    border: 1px solid $theplus_purple;
+                    border-radius: 100%;
+                    padding: 12px;
+                    color: $theplus_purple;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+
+                .tpae_step_name {
+                    font-family: $theplus_font_family;
+                    font-size: 16px;
+                    line-height: 24px;
+                    font-weight: 400;
+                    color: $theplus_gray_primary_normal;
+
+                    a {
+                        color: $theplus_gray_primary_normal;
+                        text-decoration: none;
+
+                        &:focus {
+                            box-shadow: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .tpae-license-expiry {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            column-gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: $theplus_font_family;
+            font-size: 14px;
+            line-height: 16px;
+            font-weight: 500;
+            color: $theplus_off_green;
+            background-color: #e9f7ef;
+            border: 1px solid #b7e4c7;
+
+            .tpae-license-expiry-icon {
+                flex-shrink: 0;
+            }
+        }
+
+        .tpae_activated_msg,
+        .tpae_activated_error_msg {
+            display: flex;
+            justify-content: left;
+            column-gap: 8px;
+            font-family: $theplus_font_family;
+            font-size: 14px;
+            line-height: 16px;
+            font-weight: 500;
+            color: $theplus_off_green;
+
+            .theplus_green_check {
+                width: 16px;
+            }
+
+            .theplus_green_check.skeleton-green-check {
+                background-color: #e0e0e0;
+                border-radius: 4px;
+                animation: 1.5s pulse ease-in-out;
+                width: 50%;
+                height: 15px;
+            }
+        }
+
+        .tpae_activated_error_msg {
+            color: $theplus_red;
+            // svg path{
+            //     fill: $theplus_red;
+            // }
+
+            &.dircol {
+                flex-direction: column;
+
+                h4 {
+                    margin: 0px;
+                }
+
+                p {
+                    margin-top: 10px;
+                }
+            }
+        }
+
+
+        .skeleton-btn {
+            width: 100px;
+        }
+    }
+}
+
+
+@media (max-width:768px) {
+    .tpae_activ_pro_inn_main {
+        .tpae_activ_pro_cover_main {
+
+            .tpae_activation_steps_cover {
+                &::before {
+                    height: 90%;
+                    top: 14px;
+                }
+            }
+        }
+    }
+}

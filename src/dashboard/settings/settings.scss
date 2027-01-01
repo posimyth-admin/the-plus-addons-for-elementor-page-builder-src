@@ -1,0 +1,460 @@
+@import "../../style/global.scss";
+
+.tpae_settings_cover_main {
+    .tpae-setting-infogrp {
+        position: relative;
+        display: flex;
+        align-items: center;
+        column-gap: 10px;
+
+        .tpae-setting-header {
+            margin-left: 5px;
+        }
+
+        .tpae-setting-feature-count {
+            border: 1px solid hsla(0, 0%, 45%, .251);
+            border-radius: 5px;
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 22px;
+            padding: 4px 8px;
+        }
+    }
+
+    .tpae-setting-header {
+        margin-left: 25px;
+    }
+
+    .tpae_field_crd_sec_cover {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        justify-content: space-between;
+        box-sizing: border-box;
+
+        .tpae_field_card {
+            padding: 15px 25px;
+            min-height: unset;
+        }
+
+        .tpae-disabled-element {
+            opacity: 0.5;
+            cursor: no-drop;
+        }
+
+        .tpae-events-none {
+            pointer-events: none;
+        }
+    }
+
+    .tpae_sett_inncrd_cover {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .tpae_field_card_bottom.tp-switcher-content {
+        flex-direction: row;
+        margin-top: 20px;
+    }
+
+    .tpae_field_card_cover {
+        padding: 10px;
+        border-radius: 5px;
+
+        .tpae_text_field {
+            border: 0;
+            border-radius: 6px;
+        }
+
+        .tpae_select_dropdow {
+            border-color: #EFEFEF;
+            border-width: 2px;
+            min-width: 100%;
+            width: 100%;
+            color: #313131;
+            font-weight: 400;
+            font-size: 15px;
+            box-shadow: 0 3px 6px #d5d5d529;
+            height: 44px;
+        }
+
+        .tpae_set_pop_tie_cov {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-start;
+            align-items: center;
+        }
+    }
+
+    .tpae_checkbox_group_cover{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px;
+        border-radius: 5px;
+
+        .tpae_checkbox_group_options{
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            row-gap: 10px;
+        }
+    }
+    
+    .tpae_popcard_desc {
+        font-size: 14px;
+        line-height: 22px;
+        font-family: $theplus_font_family;
+        color: $theplus_gray_secondary_dark;
+    }
+
+    .tpae-setting-options {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px 25px;
+        gap: 10px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        justify-content: flex-start;
+        align-items: center;
+        position: sticky;
+        box-shadow: 0px 9px 10px 0px rgba(0, 0, 0, 0.04);
+        top: 107px;
+        z-index: 99;
+
+        .tpae-option-label {
+            font-weight: 500;
+            color: #1A1A1A;
+            border: 1px solid rgba(114, 114, 114, 0.2509803922);
+            background-color: transparent;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            width: -moz-fit-content;
+            transition: 0.3s linear;
+
+            &.tpae_act_cat {
+                background-color: #6660ef;
+                color: #fff;
+
+                &:hover {
+                    border-color: $theplus_purple;
+                    color: #fff;
+                }
+            }
+
+            &:hover {
+                border-color: #6660ef;
+                background-color: #6660ef;
+                color: #ffffff;
+            }
+
+        }
+
+    }
+}
+
+.tpae_card_top_detail {
+    .tpae_tgl_with_setting {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        column-gap: 16px;
+    }
+
+    .tpae_ex_disable_btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: 1px solid rgba(75, 70, 92, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+
+        .theplus-toggle-lock-icon {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    .tpae_ex_btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: 1px solid rgba(75, 70, 92, 0.5);
+        border-radius: 50%;
+        cursor: pointer;
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+
+            svg {
+                cursor: not-allowed;
+            }
+        }
+
+        &:disabled:hover {
+            border: 1px solid rgba(75, 70, 92, 0.5);
+
+            svg path {
+                fill: #4b465c80;
+            }
+        }
+
+        &:hover {
+            border: 1px solid $theplus_purple;
+
+            svg path {
+                fill: $theplus_purple;
+            }
+        }
+    }
+}
+
+.tpae_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(1px);
+}
+
+.tpae_setting_popup {
+    background-color: #ffffff;
+    border-radius: 5px;
+    border-top: 5px solid #6f14f1;
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    position: fixed;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 22px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    z-index: 1005;
+
+    .tpae_close_icon {
+        padding: 0px;
+        z-index: 9;
+    }
+
+    .tpae_popup_heading {
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+
+        .tpae_popup_h {
+            font-family: $theplus_font_family;
+            font-size: 16px;
+            line-height: 20px;
+            font-weight: 500;
+            color: $theplus_dark_blk;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .tpae_popup_p {
+            font-family: $theplus_font_family;
+            font-size: 12px;
+            text-align: center;
+            line-height: 15px;
+            font-weight: 400;
+            color: $theplus_dark_blk;
+            margin: 0;
+            position: relative;
+
+            a {
+                text-decoration: none;
+                color: $theplus_purple;
+
+                &:focus {
+                    box-shadow: none;
+                }
+            }
+        }
+    }
+
+    .tpae_popup_btm {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        width: 100%;
+        align-items: center;
+        margin-left: 6px;
+        padding: 10px;
+    }
+}
+
+
+
+.tpae_set_tooltip {
+    position: relative;
+    padding-top: 5px;
+    display: inline-block;
+}
+
+.tpae_set_tooltip .tpae_set_tooltiptext {
+    visibility: hidden;
+    width: 200px;
+    font-family: $theplus_font_family;
+    font-size: 12px;
+    background-color: $theplus_dark_blk;
+    color: $theplus_white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    top: 140%;
+    left: -241%;
+    margin-left: -60px;
+}
+
+.tpae_set_tooltip .tpae_set_tooltiptext::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent black transparent;
+}
+
+.tpae_set_tooltip:hover .tpae_set_tooltiptext {
+    visibility: visible;
+}
+
+/** skeleton loading */
+.tpae_settings_cover_main.theplus-skeleton {
+
+    .tpae-setting-options .tpae-option-label,
+    .tpae_card_top_detail .tpae_field_card_title,
+    .tpae_ex_btn,
+    .tpae_ex_disable_btn,
+    .tpae-setting-header,
+    .tpae-setting-feature-count,
+    .tpae_card_descrip,
+    .tpae-wid-tgl-btn-cover {
+        background: $skeleton_bg;
+        animation: $animation;
+        border-radius: 4px;
+        display: inline-block;
+        color: transparent;
+        pointer-events: none;
+        border: none;
+
+        svg,
+        a,
+        label,
+        input,
+        span {
+            display: none;
+        }
+
+        .theplus-toggle-lock-icon {
+            display: none;
+        }
+    }
+}
+
+.tpae-purple-common-btn {
+    min-width: 20%;
+    max-height: 44px;
+
+    .tpae-loading-circle {
+        height: 12px;
+        width: 12px;
+        border: 3px solid white;
+        border-bottom: 3px solid #ffffff44;
+        border-radius: 50%;
+        animation: loading 1s infinite linear;
+    }
+}
+
+
+@keyframes loading {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 991px) {
+    .tpae_settings_cover_main {
+        .tpae_field_crd_sec_cover {
+            grid-template-columns: repeat(1, 1fr);
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .tpae_settings_cover_main {
+        gap: 16px;
+
+        .tpae-setting-header {
+            margin-left: 20px;
+        }
+
+        .tpae-setting-options {
+            padding: 10px 20px;
+        }
+
+        .tpae_field_crd_sec_cover {
+            .tpae_field_card {
+                width: 100%;
+                min-height: auto;
+                padding: 15px 20px;
+            }
+        }
+    }
+}
+
+@media (max-width: 782px) {
+    .tpae_settings_cover_main .tpae-setting-options {
+        top: 115px;
+    }
+}
+
+@media (max-width: 600px) {
+    .tpae_settings_cover_main .tpae-setting-options {
+        top: 75px;
+    }
+}
+
+@media (max-width: 576px) {
+    .tpae_setting_popup {
+        width: 300px;
+    }
+}
