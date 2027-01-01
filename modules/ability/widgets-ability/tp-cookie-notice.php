@@ -2,6 +2,11 @@
 declare(strict_types=1);
 if (!defined('ABSPATH')) { exit; }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-cookie-notice', [
     'label' => __('Cookie Notice', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Cookie Notice" widget (tp-cookie-notice) to an Elementor container. A first-party consent banner (bar, corner box or modal) with Notify or Opt-in mode. It stores the visitor choice in a cookie and exposes it to scripts; it is not a legal compliance guarantee.', 'the-plus-addons-for-elementor-page-builder'),

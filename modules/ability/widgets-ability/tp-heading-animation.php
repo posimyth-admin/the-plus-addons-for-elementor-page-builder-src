@@ -2,6 +2,11 @@
 declare(strict_types=1);
 if (!defined('ABSPATH')) { exit; }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-heading-animation', [
     'label' => __('Heading Animation', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Heading Animation" widget (tp-heading-animation) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

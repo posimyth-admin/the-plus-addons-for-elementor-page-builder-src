@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 if (!function_exists('tpae_mcp_permission_callback')) {
     /**
      * Default permission callback for read-only TPAE MCP abilities.

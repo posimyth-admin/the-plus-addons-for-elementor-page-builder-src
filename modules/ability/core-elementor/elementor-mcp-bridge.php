@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 /**
  * Sanitize JSON schemas so MCP clients do not choke on empty enum values.
  */

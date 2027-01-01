@@ -163,7 +163,7 @@ final class L_Theplus_Element_Load {
 
 		/*
 		 * The notice arrives on $response, not $data (header fields only); read it
-		 * from there, fall back to $data, and wp_kses_post() before wpautop().
+		 * from there, fall back to $data, and wp_kses_post() after wpautop().
 		 * @since 6.5.1
 		 */
 		$upgrade_notice = '';
@@ -174,7 +174,7 @@ final class L_Theplus_Element_Load {
 		}
 
 		if ( '' !== $upgrade_notice ) {
-			printf( '<div class="update-message">%s</div>', wpautop( wp_kses_post( $upgrade_notice ) ) );
+			printf( '<div class="update-message">%s</div>', wp_kses_post( wpautop( $upgrade_notice ) ) );
 		}
 	}
 
@@ -801,7 +801,7 @@ final class L_Theplus_Element_Load {
 	 * @since 2.1.0
 	 */
 	public function print_style() {
-		wp_register_style( 'tpae-display-conditions', false );
+		wp_register_style( 'tpae-display-conditions', false, array(), L_THEPLUS_VERSION );
 		wp_enqueue_style( 'tpae-display-conditions' );
 		wp_add_inline_style(
 			'tpae-display-conditions',

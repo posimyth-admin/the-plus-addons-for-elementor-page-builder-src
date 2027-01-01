@@ -1724,7 +1724,7 @@ class L_ThePlus_Accordion extends Plus_Widget_Base {
 				?>
 				
 				<div class="theplus-accordion-item">
-					<<?php echo l_theplus_validate_html_tag( $title_tag ); ?> <?php echo $this->get_render_attribute_string( $tab_title_setting_key ); ?>>
+					<<?php echo tag_escape( l_theplus_validate_html_tag( $title_tag ) ); ?> <?php $this->print_render_attribute_string( $tab_title_setting_key ); ?>>
 						<?php
 						if ( 'yes' === $display_icon ) {
 
@@ -1777,7 +1777,7 @@ class L_ThePlus_Accordion extends Plus_Widget_Base {
 
 						?>
 
-					</<?php echo l_theplus_validate_html_tag( $title_tag ); ?>>  
+					</<?php echo tag_escape( l_theplus_validate_html_tag( $title_tag ) ); ?>>  
 
 					<?php
 
@@ -1785,7 +1785,7 @@ class L_ThePlus_Accordion extends Plus_Widget_Base {
 					$backend_preview  = ! empty( $item['backend_preview_template'] ) ? $item['backend_preview_template'] : '';
 					if ( 'content' === $content_source && ! empty( $tab_content ) || 'page_template' === $content_source ) {
 						?>
-						<div <?php echo $this->get_render_attribute_string( $tab_content_setting_key ); ?>>
+						<div <?php $this->print_render_attribute_string( $tab_content_setting_key ); ?>>
 							<?php
 
 							if ( 'content' === $content_source && ! empty( $tab_content ) ) {

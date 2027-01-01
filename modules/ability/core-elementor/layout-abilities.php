@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/add-container', [
     'label' => __('Add Container', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds an Elementor container to a page or inside another container.', 'the-plus-addons-for-elementor-page-builder'),

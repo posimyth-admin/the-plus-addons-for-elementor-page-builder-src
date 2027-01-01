@@ -2,6 +2,11 @@
 declare(strict_types=1);
 if (!defined('ABSPATH')) { exit; }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-scroll-navigation', [
     'label' => __('Scroll Navigation', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Scroll Navigation" widget (tp-scroll-navigation) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-blog-listout', [
     'label' => __('Blog Listing', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Blog Listing" widget (tp-blog-listout) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

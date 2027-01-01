@@ -238,15 +238,11 @@ const Onboarding = (props) => {
                 btn.style.pointerEvents = 'none';
             }
 
-            const encodedEmail = encodeURIComponent(email);
-            const welcomeEmailUrl = `https://store.posimyth.com/?fluentcrm=1&route=contact&hash=f808721e-d3c0-4554-9146-2bc6a63a2974&email=${encodedEmail}`;
-
-            await fetch(welcomeEmailUrl, {
+            /* Email in the body, never the URL: a query string lands in access logs.
+               Form-encoded because this is a cross-origin no-cors request. */
+            await fetch('https://store.posimyth.com/?fluentcrm=1&route=contact&hash=f808721e-d3c0-4554-9146-2bc6a63a2974', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Access-Control-Allow-Origin': 'http://localhost/',
-                },
+                body: new URLSearchParams({ email }),
                 mode: 'no-cors',
             });
             setEmail('');

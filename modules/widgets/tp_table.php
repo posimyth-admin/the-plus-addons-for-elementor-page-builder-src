@@ -2944,9 +2944,9 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 
 		// Table CSV File.
 		?>
-			<div itemscope <?php echo $this->get_render_attribute_string( 'plus_table_wrapper' ); ?>>
+			<div itemscope <?php $this->print_render_attribute_string( 'plus_table_wrapper' ); ?>>
 
-				<table <?php echo $this->get_render_attribute_string( 'plus_table_id' ); ?>>
+				<table <?php $this->print_render_attribute_string( 'plus_table_id' ); ?>>
 					<?php
 					$first_row_th   = true;
 					$cell_col_count = 0;
@@ -2994,7 +2994,7 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 									$icons_image = $head['icons_image']['id'];
 									$img         = wp_get_attachment_image_src( $icons_image, $head['icons_image_thumbnail_size'] );
 
-									$icons_image_Src = $img[0];
+									$icons_image_Src = $img ? $img[0] : esc_url_raw( $head['icons_image']['url'] );
 									$this->add_render_attribute( 'plus_head_col_img' . $head['_id'], 'src', $icons_image_Src );
 									$this->add_render_attribute( 'plus_head_col_img' . $head['_id'], 'class', 'plus-col-img--' . $settings['all_image_align'] );
 									$this->add_render_attribute( 'plus_head_col_img' . $head['_id'], 'title', get_the_title( $head['icons_image']['id'] ) );
@@ -3035,38 +3035,38 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 									?>
 										<th <?php echo tpae_esc_attr_string( $toolbox ); ?> scope="col"<?php echo tpae_esc_attr_string( $aria_sort ); ?>>
 											<span class="sort-style">
-											<span <?php echo $this->get_render_attribute_string( 'plus_table__text' ); ?>>
+											<span <?php $this->print_render_attribute_string( 'plus_table__text' ); ?>>
 											<?php
 											if ( 'icon' === $head['header_content_icon_image'] ) {
 												if ( 'left' === $settings['all_icon_align'] ) {
 													?>
-														<span <?php echo $this->get_render_attribute_string( 'plus_heading_icon_align' . $head['_id'] ); ?>>
-															<i <?php echo $this->get_render_attribute_string( 'plus_heading_icon' . $head['_id'] ); ?>></i>
+														<span <?php $this->print_render_attribute_string( 'plus_heading_icon_align' . $head['_id'] ); ?>>
+															<i <?php $this->print_render_attribute_string( 'plus_heading_icon' . $head['_id'] ); ?>></i>
 														</span> 
 														<?php
 												}
 											} elseif ( ! empty( $head['icons_image']['url'] ) ) {
 												if ( 'left' === $settings['all_image_align'] ) {
 													?>
-															<img <?php echo $this->get_render_attribute_string( 'plus_head_col_img' . $head['_id'] ); ?>>
+															<img <?php $this->print_render_attribute_string( 'plus_head_col_img' . $head['_id'] ); ?>>
 														<?php
 												}
 											}
 											?>
-												<span <?php echo $this->get_render_attribute_string( $repeater_heading_text ); ?>><?php echo esc_html( $head['heading_text'] ); ?></span>
+												<span <?php $this->print_render_attribute_string( $repeater_heading_text ); ?>><?php echo esc_html( $head['heading_text'] ); ?></span>
 											<?php
 											if ( 'icon' === $head['header_content_icon_image'] ) {
 												if ( 'right' === $settings['all_icon_align'] ) {
 													?>
-													<span <?php echo $this->get_render_attribute_string( 'plus_heading_icon_align' . $head['_id'] ); ?>>
-														<i <?php echo $this->get_render_attribute_string( 'plus_heading_icon' . $head['_id'] ); ?>></i>
+													<span <?php $this->print_render_attribute_string( 'plus_heading_icon_align' . $head['_id'] ); ?>>
+														<i <?php $this->print_render_attribute_string( 'plus_heading_icon' . $head['_id'] ); ?>></i>
 													</span> 
 													<?php
 												}
 											} elseif ( ! empty( $head['icons_image']['url'] ) ) {
 												if ( 'right' === $settings['all_image_align'] ) {
 													?>
-															<img <?php echo $this->get_render_attribute_string( 'plus_head_col_img' . $head['_id'] ); ?>>
+															<img <?php $this->print_render_attribute_string( 'plus_head_col_img' . $head['_id'] ); ?>>
 														<?php
 												}
 											}
@@ -3076,7 +3076,7 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 											<?php
 											if ( 'yes' === $settings['sortable'] && true === $first_row_th ) {
 												?>
-												<span <?php echo $this->get_render_attribute_string( 'icon_sort_' . $head['_id'] ); ?>></span>
+												<span <?php $this->print_render_attribute_string( 'icon_sort_' . $head['_id'] ); ?>></span>
 											<?php } ?>
 											</span>
 										</th>
@@ -3093,12 +3093,12 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 								} else {
 									if ( $counter_row > 1 && $counter_row < $row_count_tb ) {
 										?>
-										</tr><tr <?php echo $this->get_render_attribute_string( 'plus_table_row' ); ?>> 
+										</tr><tr <?php $this->print_render_attribute_string( 'plus_table_row' ); ?>> 
 										<?php
 										$first_row_th = false;
 									} elseif ( 1 === $counter_row && false === $this->table_first_row() ) {
 										?>
-										<tr <?php echo $this->get_render_attribute_string( 'plus_table_row' ); ?>> 
+										<tr <?php $this->print_render_attribute_string( 'plus_table_row' ); ?>> 
 														<?php
 									}
 
@@ -3199,7 +3199,7 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 										$image = $row['image']['id'];
 										$img   = wp_get_attachment_image_src( $image, $row['image_thumbnail_size'] );
 
-										$image_Src = $img[0];
+										$image_Src = $img ? $img[0] : esc_url_raw( $row['image']['url'] );
 
 										$this->add_render_attribute( 'plus_col_img' . $row['_id'], 'src', $image_Src );
 										$this->add_render_attribute( 'plus_col_img' . $row['_id'], 'class', 'plus-col-img--' . $settings['all_image_align'] );
@@ -3252,7 +3252,7 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 										?>
 										<<?php echo tag_escape( $tp_cell_tag ); ?> <?php echo tpae_esc_attr_string( $toolbox ); ?>>
 											<?php if ( ! empty( $row['link']['url'] ) ) { ?>
-											<a <?php echo $this->get_render_attribute_string( 'col-link-' . $row['_id'] ); ?>>
+											<a <?php $this->print_render_attribute_string( 'col-link-' . $row['_id'] ); ?>>
 											<?php } ?>
 												<?php if ( ! empty( $settings['mobile_responsive_table'] ) && 'one-by-one' === $settings['mobile_responsive_table'] ) { ?>
 													<div class="plus-table-mob-wrap">
@@ -3262,15 +3262,15 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 															if ( 'left' === $settings['all_icon_align'] ) {
 																?>
 
-																<span <?php echo $this->get_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon_align'] ); ?>>
-																	<i <?php echo $this->get_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon'] ); ?>></i>
+																<span <?php $this->print_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon_align'] ); ?>>
+																	<i <?php $this->print_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon'] ); ?>></i>
 																</span> 
 																<?php
 															}
 														} elseif ( $header_text[ $cell_counter_c ]['icons_image_url'] ) {
 															if ( 'left' === $settings['all_image_align'] ) {
 																?>
-																	<img <?php echo $this->get_render_attribute_string( $header_text[ $cell_counter_c ]['plus_head_col_img'] ); ?>>
+																	<img <?php $this->print_render_attribute_string( $header_text[ $cell_counter_c ]['plus_head_col_img'] ); ?>>
 																	<?php
 															}
 														}
@@ -3282,52 +3282,52 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 														if ( 'icon' === $header_text[ $cell_counter_c ]['icon_image'] ) {
 															if ( 'right' === $settings['all_icon_align'] ) {
 																?>
-															<span <?php echo $this->get_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon_align'] ); ?>>
-																<i <?php echo $this->get_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon'] ); ?>></i>
+															<span <?php $this->print_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon_align'] ); ?>>
+																<i <?php $this->print_render_attribute_string( $header_text[ $cell_counter_c ]['plus_heading_icon'] ); ?>></i>
 															</span>
 																<?php
 															}
 														} elseif ( $header_text[ $cell_counter_c ]['icons_image_url'] ) {
 															if ( 'right' === $settings['all_image_align'] ) {
 																?>
-																	<img <?php echo $this->get_render_attribute_string( $header_text[ $cell_counter_c ]['plus_head_col_img'] ); ?>>
+																	<img <?php $this->print_render_attribute_string( $header_text[ $cell_counter_c ]['plus_head_col_img'] ); ?>>
 																	<?php
 															}
 														}
 														?>
 													</span> 
 												<?php } ?>
-													<span <?php echo $this->get_render_attribute_string( 'plus_table__text' ); ?>>
+													<span <?php $this->print_render_attribute_string( 'plus_table__text' ); ?>>
 														<?php if ( 'icon' === $row['cell_content_icon_image'] ) { ?>
 															
 																<?php if ( 'left' === $settings['all_icon_align'] ) { ?>
-															<span <?php echo $this->get_render_attribute_string( 'plus_cell_icon_align' . $row['_id'] ); ?>>
-																<i <?php echo $this->get_render_attribute_string( 'plus_cell_icon' . $row['_id'] ); ?>></i>
+															<span <?php $this->print_render_attribute_string( 'plus_cell_icon_align' . $row['_id'] ); ?>>
+																<i <?php $this->print_render_attribute_string( 'plus_cell_icon' . $row['_id'] ); ?>></i>
 															</span>
 															<?php } ?>
 															
 														<?php } else { ?>
 															<?php if ( ! empty( $row['image'] ) && ! empty( $row['image']['url'] ) ) { ?>
 																<?php if ( 'left' === $settings['all_image_align'] ) { ?>
-																<img <?php echo $this->get_render_attribute_string( 'plus_col_img' . $row['_id'] ); ?>>
+																<img <?php $this->print_render_attribute_string( 'plus_col_img' . $row['_id'] ); ?>>
 															<?php } ?>
 															<?php } ?>
 														<?php } ?>
 														<?php if ( ! empty( $row['cell_text'] ) ) { ?>
-															<span <?php echo $this->get_render_attribute_string( $repeater_cell_text ); ?>><?php echo wp_kses_post( $row['cell_text'] ); ?></span>
+															<span <?php $this->print_render_attribute_string( $repeater_cell_text ); ?>><?php echo wp_kses_post( $row['cell_text'] ); ?></span>
 														<?php } ?>
 														<?php if ( 'icon' === $row['cell_content_icon_image'] ) { ?>
 															
 																<?php if ( 'right' === $settings['all_icon_align'] ) { ?>
-															<span <?php echo $this->get_render_attribute_string( 'plus_cell_icon_align' . $row['_id'] ); ?>>
-																<i <?php echo $this->get_render_attribute_string( 'plus_cell_icon' . $row['_id'] ); ?>></i>
+															<span <?php $this->print_render_attribute_string( 'plus_cell_icon_align' . $row['_id'] ); ?>>
+																<i <?php $this->print_render_attribute_string( 'plus_cell_icon' . $row['_id'] ); ?>></i>
 															</span>
 															<?php } ?>
 															
 														<?php } else { ?>
 															<?php if ( ! empty( $row['image']['url'] ) ) { ?>
 																<?php if ( 'right' === $settings['all_image_align'] ) { ?>
-																<img <?php echo $this->get_render_attribute_string( 'plus_col_img' . $row['_id'] ); ?>>
+																<img <?php $this->print_render_attribute_string( 'plus_col_img' . $row['_id'] ); ?>>
 															<?php } ?>
 															<?php } ?>
 														<?php } ?>
@@ -3353,12 +3353,12 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 											// Break into new row.
 											++$data_entry_col;
 											?>
-											</tr><tr data-entry="<?php echo esc_attr( $data_entry_col ); ?>" <?php echo $this->get_render_attribute_string( 'plus_table_row' ); ?>>
+											</tr><tr data-entry="<?php echo esc_attr( $data_entry_col ); ?>" <?php $this->print_render_attribute_string( 'plus_table_row' ); ?>>
 											<?php
 										} elseif ( 1 === $counter && false === $this->table_first_row() ) {
 											$data_entry_col = 1;
 											?>
-											<tr data-entry="<?php echo esc_attr( $data_entry_col ); ?>" <?php echo $this->get_render_attribute_string( 'plus_table_row' ); ?>>
+											<tr data-entry="<?php echo esc_attr( $data_entry_col ); ?>" <?php $this->print_render_attribute_string( 'plus_table_row' ); ?>>
 											<?php
 										}
 										$cell_counter_c = 0;

@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-social-icon', [
     'label' => __('Social Icon', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Social Icon" widget (tp-social-icon) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

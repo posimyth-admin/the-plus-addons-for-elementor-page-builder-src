@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-process-steps', [
     'label' => __('Process Steps', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Process Steps" widget (tp-process-steps) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

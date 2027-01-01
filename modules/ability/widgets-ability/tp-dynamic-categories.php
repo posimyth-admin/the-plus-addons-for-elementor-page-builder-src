@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-dynamic-categories', [
     'label' => __('Dynamic Categories', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Dynamic Categories" widget (tp-dynamic-categories) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

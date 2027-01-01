@@ -406,8 +406,16 @@ if ( ! class_exists( 'Tpae_Dynamic_Tag' ) ) {
         }
 
         public function tpae_dynamic_tags_editor_notice() {
+            wp_enqueue_script(
+                'tpae-dynamic-tag-notice',
+                L_THEPLUS_ASSETS_URL . 'js/admin/tpae-dynamic-tag-notice.js',
+                [ 'elementor-editor' ],
+                L_THEPLUS_VERSION,
+                true
+            );
+
             wp_localize_script(
-                'elementor-editor',
+                'tpae-dynamic-tag-notice',
                 'tpaeDynamicNotice',
                 [
                     'title' => esc_html__( 'Dynamic Content from The Plus Addons for Elementor', 'the-plus-addons-for-elementor-page-builder' ),
@@ -415,61 +423,6 @@ if ( ! class_exists( 'Tpae_Dynamic_Tag' ) ) {
                     'learn' => esc_html__( 'Learn More', 'the-plus-addons-for-elementor-page-builder' ),
                     'nonce' => wp_create_nonce( 'tpae_dismiss_dynamic_notice' ),
                 ]
-            );
-
-            wp_add_inline_script(
-                'elementor-editor',
-                <<<'JS'
-                (function () {
-
-                    let dismissed = false;
-
-                    function insertDynamicNoticeAtTop() {
-
-                        if (dismissed) {
-                            return;
-                        }
-
-                        const listInner = document.querySelector('.elementor-tags-list__inner');
-                        if (!listInner || listInner.querySelector('.tp-plus-dynamic-notice')) {
-                            return;
-                        }
-
-                        const notice = document.createElement('div');
-                        notice.className = 'tp-plus-dynamic-notice elementor-panel-alert elementor-panel-alert-info';
-                        notice.innerHTML =
-                            `<button class="tp-plus-dynamic-notice-close"><i class="theplus-i-cross"></i></button>
-                            <div class="tp-plus-dynamic-notice-title">${tpaeDynamicNotice.title}</div>
-                            <div class="tp-plus-dynamic-notice-desc">
-                                ${tpaeDynamicNotice.desc}
-                                <a href="https://theplusaddons.com/docs/add-dynamic-content-in-elementor/?utm_source=wpbackend&utm_medium=elementoreditor&utm_campaign=dynamiccontent"
-                                target="_blank" rel="noopener noreferrer">
-                                    ${tpaeDynamicNotice.learn}
-                                </a>
-                            </div>`;
-
-                        notice.querySelector('.tp-plus-dynamic-notice-close').addEventListener('click', function () {
-
-                            dismissed = true;
-
-                            fetch(ajaxurl, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                                body: 'action=tpae_dismiss_dynamic_notice&nonce=' + encodeURIComponent(tpaeDynamicNotice.nonce)
-                            });
-
-                            notice.remove();
-                        });
-
-                        // INSERT AT VERY TOP
-                        listInner.prepend(notice);
-                    }
-
-                    const observer = new MutationObserver(insertDynamicNoticeAtTop);
-                    observer.observe(document.body, { childList: true, subtree: true });
-
-                })();
-                JS
             );
         }
 

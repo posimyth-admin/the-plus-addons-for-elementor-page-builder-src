@@ -2,6 +2,11 @@
 declare(strict_types=1);
 if (!defined('ABSPATH')) { exit; }
 
+/* The Abilities API needs WordPress 6.9; the plugin supports 6.8. */
+if ( ! function_exists( 'wp_register_ability' ) ) {
+	return;
+}
+
 wp_register_ability('tpae/tpae-social-embed', [
     'label' => __('Social Embed', 'the-plus-addons-for-elementor-page-builder'),
     'description' => __('Adds the The Plus "Social Embed" widget (tp-social-embed) to an Elementor container.', 'the-plus-addons-for-elementor-page-builder'),

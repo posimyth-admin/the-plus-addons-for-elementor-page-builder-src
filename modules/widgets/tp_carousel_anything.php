@@ -1198,7 +1198,7 @@ class L_ThePlus_Carousel_Anything extends Plus_Widget_Base {
 					);
 
 					?>
-					<div <?php echo $this->get_render_attribute_string( $tab_content_setting_key ); ?>>
+					<div <?php $this->print_render_attribute_string( $tab_content_setting_key ); ?>>
 						<div class="slide-content-inner">
 							<?php
 

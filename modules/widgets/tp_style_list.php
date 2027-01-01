@@ -1989,7 +1989,9 @@ class L_ThePlus_Style_List extends Plus_Widget_Base {
 					if ( ! empty( $txt_url ) ) {
 						$link_key = 'link_' . $index;
 						$this->add_link_attributes( $link_key, $item['link'] );
-						echo '<a ' . $this->get_render_attribute_string( $link_key ) . '>';
+						echo '<a ';
+						$this->print_render_attribute_string( $link_key );
+						echo '>';
 					}
 
 					$icon_position = ! empty( $settings['icon_position'] ) ? $settings['icon_position'] : 'before';
@@ -2036,7 +2038,7 @@ class L_ThePlus_Style_List extends Plus_Widget_Base {
 					}
 					?>
 
-					<div class="plus-icon-list-text <?php echo esc_attr( $inline_class ); ?>" <?php echo $this->get_render_attribute_string( $repeater_setting_key ); ?>>
+					<div class="plus-icon-list-text <?php echo esc_attr( $inline_class ); ?>" <?php $this->print_render_attribute_string( $repeater_setting_key ); ?>>
 						<?php
 						$con_dis = ! empty( $item['content_description'] ) ? $item['content_description'] : '';
 						echo wp_kses_post( $con_dis );
