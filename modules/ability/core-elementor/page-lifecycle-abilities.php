@@ -242,16 +242,18 @@ function tpae_mcp_duplicate_page_ability( array $input ) {
 		: $src->post_title . ' (Copy)';
 
 	$new_id = wp_insert_post(
-		array(
-			'post_title'     => $title,
-			'post_content'   => $src->post_content,
-			'post_excerpt'   => $src->post_excerpt,
-			'post_status'    => $status,
-			'post_type'      => $src->post_type,
-			'post_parent'    => $src->post_parent,
-			'menu_order'     => $src->menu_order,
-			'comment_status' => $src->comment_status,
-			'ping_status'    => $src->ping_status,
+		wp_slash(
+			array(
+				'post_title'     => $title,
+				'post_content'   => $src->post_content,
+				'post_excerpt'   => $src->post_excerpt,
+				'post_status'    => $status,
+				'post_type'      => $src->post_type,
+				'post_parent'    => $src->post_parent,
+				'menu_order'     => $src->menu_order,
+				'comment_status' => $src->comment_status,
+				'ping_status'    => $src->ping_status,
+			)
 		),
 		true
 	);

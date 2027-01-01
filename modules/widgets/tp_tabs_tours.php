@@ -2226,9 +2226,9 @@ class L_ThePlus_Tabs_Tours extends Plus_Widget_Base {
 			if ( ( ! empty( $item['content_source'] ) && 'page_template' === $item['content_source'] ) && ( ! empty( $item['content_template_type'] ) && 'manually' === $item['content_template_type'] ) && ! empty( $item['content_template_id'] ) ) {
 				if ( \Elementor\Plugin::$instance->editor->is_edit_mode() && 'page_template' === $item['content_source'] && ! empty( $item['content_template_id'] ) ) {
 					if ( ! empty( $item['backend_preview_template'] ) && 'yes' === $item['backend_preview_template'] ) {
-						$template_status = get_post_status( $content_template );
-						if ( 'publish' === $template_status ) {
-							$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( substr( $item['content_template_id'], 24, -2 ), true ) ) . '</div>';
+						$render_id = tpae_get_template_id( $item['content_template_id'] );
+						if ( $render_id ) {
+							$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) ) . '</div>';
 						} else {
 							$tab_content .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 						}
@@ -2236,19 +2236,19 @@ class L_ThePlus_Tabs_Tours extends Plus_Widget_Base {
 						$tab_content .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">Selected Template : <b>"' . esc_attr( $item['content_template_id'] ) . '"</b></div><div class="preview-temp-notice-desc"><b>Note :</b> We have turn off visibility of template in the backend due to performance improvements. This will be visible perfectly on the frontend.</div></div>';
 					}
 				} elseif ( 'page_template' === $item['content_source'] && ! empty( $item['content_template_id'] ) ) {
-					$template_status = $this->get_elementor_template_status( $item['content_template_id'] );
+					$render_id = tpae_get_template_id( $item['content_template_id'] );
 
-					if ( 'publish' === $template_status ) {
-						$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( substr( $item['content_template_id'], 24, -2 ), true ) ) . '</div>';
+					if ( $render_id ) {
+						$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) ) . '</div>';
 					} else {
 						$tab_content .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 					}
 				}
 			} elseif ( \Elementor\Plugin::$instance->editor->is_edit_mode() && 'page_template' === $item['content_source'] && ! empty( $content_template ) ) {
 				if ( ! empty( $item['backend_preview_template'] ) && 'yes' === $item['backend_preview_template'] ) {
-					$template_status = get_post_status( $content_template );
-					if ( 'publish' === $template_status ) {
-						$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $content_template, true ) ) . '</div>';
+					$render_id = tpae_get_template_id( $content_template );
+					if ( $render_id ) {
+						$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) ) . '</div>';
 					} else {
 						$tab_content .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 					}
@@ -2271,9 +2271,9 @@ class L_ThePlus_Tabs_Tours extends Plus_Widget_Base {
 					$content_template = apply_filters( 'wpml_object_id', $content_template, get_post_type( $content_template ), true );
 				}
 
-				$template_status = get_post_status( $content_template );
-				if ( 'publish' === $template_status ) {
-					$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $content_template, true ) ) . '</div>';
+				$render_id = tpae_get_template_id( $content_template );
+				if ( $render_id ) {
+					$tab_content .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) ) . '</div>';
 				} else {
 					$tab_content .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 				}
@@ -2322,24 +2322,5 @@ class L_ThePlus_Tabs_Tours extends Plus_Widget_Base {
 		}
 		$output .= '</div>';
 		echo tpae_kses_widget( $output );
-	}
-
-	/**
-	 * Render content_template.
-	 *
-	 * @since 6.1.2
-	 */
-	public function get_elementor_template_status( $shortcode ) {
-		// Match the ID from the shortcode using regex
-		if ( preg_match( '/id="(\d+)"/', $shortcode, $matches ) ) {
-			$content_template_id = intval( $matches[1] ); // Extract and sanitize the ID
-
-			// Call get_post_status function
-			$template_status = get_post_status( $content_template_id );
-
-			return $template_status;
-		}
-
-		return 'Invalid shortcode or ID not found';
 	}
 }

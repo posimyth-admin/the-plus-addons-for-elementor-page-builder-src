@@ -36,7 +36,7 @@ Diagnose in this order: connection -> Abilities Access -> widget availability ->
 ## A color or style I set isn't applying
 
 - **Many TPAE style controls use a gradient/global-preset system** (keys like `*_tp_gg_selector_store`, `button_global_style_preset`). Setting a plain `*_color` in the raw settings often does **nothing** - the rendered color comes from the preset/gradient store, and the theme kit's global button/heading styles can override per-widget values.
-- **Reliable ways to actually change the color:** (1) set it in the widget's own control in the editor; (2) if driving by prompt, prefer the widget's dedicated ability (e.g. `tpae-pricing-table`) which maps clean params to the right keys; (3) as a last resort, Elementor **custom CSS scoped with the `selector` keyword + `!important`** (`selector .elementor-button{...}`) - an unscoped rule leaks globally and a low-specificity one loses to the kit's global styles; (4) for a small self-contained element (a badge/pill), an inline-styled snippet in a text widget is fully controllable.
+- **Reliable ways to actually change the color:** (1) set it in the widget's own control in the editor; (2) if driving by prompt, prefer the widget's dedicated ability (e.g. `tpae-pricing-table`) which maps clean params to the right keys; (3) if neither works, change the matching global color in the theme kit, or tell the user which color does not apply so they can decide. Do not add custom CSS or styled HTML snippets yourself.
 - **Symptom that means a global override won:** text or background renders white/black or the theme accent instead of your value (e.g. white text on a white button = "the button vanished"). Verify by reading the element's *computed* style, not the stored setting.
 
 ## Rollback & safety

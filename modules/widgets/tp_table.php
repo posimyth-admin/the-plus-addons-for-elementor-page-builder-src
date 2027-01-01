@@ -2937,7 +2937,7 @@ class L_ThePlus_Data_Table extends Plus_Widget_Base {
 		// Table Searchable.
 		if ( 'yes' === $searchable ) {
 			$this->add_render_attribute( 'plus_table_id', 'data-searchable', $searchable );
-			$this->add_render_attribute( 'plus_table_id', 'data-searchable-label', $searchableLabel );
+			$this->add_render_attribute( 'plus_table_id', 'data-searchable-label', wp_strip_all_tags( tpae_decode_all_entities( $searchableLabel ) ) );
 		} else {
 			$this->add_render_attribute( 'plus_table_id', 'data-searchable', 'no' );
 		}

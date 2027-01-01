@@ -380,14 +380,29 @@ class Tpae_Elementor_MCP_Stock_Image_Abilities {
 			);
 		}
 
+		// Only real raster images may enter the media library, whatever the URL says.
+		$image_types = array(
+			'image/jpeg' => 'jpg',
+			'image/png'  => 'png',
+			'image/gif'  => 'gif',
+			'image/webp' => 'webp',
+			'image/avif' => 'avif',
+		);
+		$image_mime  = wp_get_image_mime( $tmp_file );
+
+		if ( ! $image_mime || ! isset( $image_types[ $image_mime ] ) ) {
+			wp_delete_file( $tmp_file );
+
+			return new \WP_Error( 'not_an_image', __( 'The URL did not return a JPEG, PNG, GIF, WebP or AVIF image.', 'the-plus-addons-for-elementor-page-builder' ) );
+		}
+
 		// Determine filename from URL.
 		$url_path = wp_parse_url( $url, PHP_URL_PATH );
 		$filename = $url_path ? basename( $url_path ) : 'image.jpg';
 
-		// Ensure it has an extension.
-		if ( ! preg_match( '/\.\w+$/', $filename ) ) {
-			$filename .= '.jpg';
-		}
+		// Use the extension that matches the downloaded image.
+		$filename = pathinfo( $filename, PATHINFO_FILENAME );
+		$filename = ( '' !== $filename ? $filename : 'image' ) . '.' . $image_types[ $image_mime ];
 
 		$file_array = array(
 			'name'     => sanitize_file_name( $filename ),

@@ -44,12 +44,42 @@ function initFluidVids(){
         }
     };
 	
+    /**
+     * Build the lazy load iframe from the placeholder's data attributes.
+     * Only known attributes are copied, and only YouTube and Vimeo players are loaded.
+     */
+    function buildFrame(holder) {
+        var data = holder.data(),
+            allowed = ['allow', 'allowfullscreen', 'class', 'frameborder', 'height', 'loading', 'sandbox', 'scrolling', 'title', 'width'],
+            hosts = ['www.youtube.com', 'www.youtube-nocookie.com', 'player.vimeo.com'],
+            attrs = {},
+            url;
+
+        try {
+            url = new URL(String(data.src || ''), window.location.href);
+        } catch (err) {
+            return e();
+        }
+
+        if (url.protocol !== 'https:' || hosts.indexOf(url.hostname) === -1) {
+            return e();
+        }
+
+        allowed.forEach(function(name) {
+            if (data[name] !== undefined) {
+                attrs[name] = String(data[name]);
+            }
+        });
+        attrs.src = url.href;
+
+        return e("<iframe></iframe>").attr(attrs);
+    }
+
     function t(t) {
         var a = t.find("video"),
 		n = t.find(".ts-video-lazyload");
         if (t.is("[data-grow]") && t.css("max-width", "none"), t.find(".ts-video-title, .ts-video-description, .ts-video-play-btn, .ts-video-thumbnail").addClass("ts-video-hidden"), n.length) {
-            var i = n.data();
-            e("<iframe></iframe>").attr(i).insertAfter(n)
+            buildFrame(n).insertAfter(n)
 		}
         a.length && a.get(0).play()
 	}
@@ -69,7 +99,7 @@ function initFluidVids(){
         var n = a.element(),
 		i = n.find("video"),
 		r = n.find(".ts-video-lazyload");
-        if (e(".lity-wrap").attr("id", "ts-video"), r.length) e("<iframe></iframe>").attr(r.data()).insertAfter(r);
+        if (e(".lity-wrap").attr("id", "ts-video"), r.length) buildFrame(r).insertAfter(r);
         i.length && i.get(0).play()
 		}), e(document).on("lity:close", function(t, a) {
         a.element().find("video").length && a.element().find("video").get(0).pause(), e(".ts-video-lity-container .pt-plus-video-frame").remove(), e("[data-hidden-fixed]").removeClass("ts-video-hidden")

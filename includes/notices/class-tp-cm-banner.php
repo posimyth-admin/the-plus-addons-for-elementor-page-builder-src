@@ -191,7 +191,7 @@ if ( ! class_exists( 'Tpae_Cybermonday_Banner' ) ) {
 				__( 'Trusted by 180K+ Users', 'the-plus-addons-for-elementor-page-builder' ),
 			);
 			?>
-			<div class="notice tpae-notice-show tpae-cm-banner is-dismissible" style="border:1px solid #E2E0F0;border-left:4px solid #02BAFA;border-radius:6px;box-shadow:0 1px 2px rgba(16,16,32,0.05);">
+			<div class="notice tpae-notice-show tpae-cm-banner is-dismissible" data-tpae-action="tpae_cybermonday_dismiss_notice" data-tpae-nonce="<?php echo esc_attr( $nonce ); ?>" style="border:1px solid #E2E0F0;border-left:4px solid #02BAFA;border-radius:6px;box-shadow:0 1px 2px rgba(16,16,32,0.05);">
 				<div class="inline" style="display:flex;column-gap:12px;align-items:center;padding:15px 10px;position:relative;margin-left:0;">
 					<img style="max-width:136px;max-height:136px;" src="<?php echo esc_url( L_THEPLUS_ASSETS_URL . 'images/cm-banner.png' ); ?>" alt="" />
 					<div style="margin:0 10px;color:#000;display:flex;flex-direction:column;gap:10px;">
@@ -210,24 +210,8 @@ if ( ! class_exists( 'Tpae_Cybermonday_Banner' ) ) {
 				.tpae-cm-banner .tpae-cm-banner__btn{width:max-content;color:#fff;border-color:#02BAFA;background:#02BAFA;padding:0 22px;min-height:36px;line-height:34px;font-size:14px;border-radius:5px;font-weight:500;margin-top:3px;}
 				.tpae-cm-banner .tpae-cm-banner__btn:hover,.tpae-cm-banner .tpae-cm-banner__btn:focus{color:#fff;border-color:#0299CE;background:#0299CE;}
 			</style>
-			<script>
-				jQuery( document ).on( 'click', '.tpae-cm-banner.tpae-notice-show .notice-dismiss', function( e ) {
-					e.preventDefault();
-
-					jQuery.ajax( {
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'tpae_cybermonday_dismiss_notice',
-							security: '<?php echo esc_js( $nonce ); ?>',
-						},
-						success: function() {
-							jQuery( '.tpae-cm-banner' ).hide();
-						}
-					} );
-				} );
-			</script>
 			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

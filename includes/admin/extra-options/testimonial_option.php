@@ -161,24 +161,10 @@ if ( ! class_exists( 'Tpae_Testimonial_Options' ) ) {
 					</div>
 				</div>
 			</div>
-			
-			<script>
-				jQuery(document).ready(function($){
-					$('.upload_logo_button').click(function(e) {
-						e.preventDefault();
-						var image = wp.media({
-							title: '<?php echo esc_html__( 'Upload Logo', 'the-plus-addons-for-elementor-page-builder' ); ?>',
-							multiple: false
-						}).open()
-						.on('select', function(e){
-							var uploaded_image = image.state().get('selection').first();
-							var image_url = uploaded_image.toJSON().url;
-							$('#logo').val(image_url);
-						});
-					});
-				});
-			</script>
 			<?php
+			wp_enqueue_media();
+			wp_enqueue_script( 'tpae-testimonial-options', L_THEPLUS_ASSETS_URL . 'js/admin/tpae-testimonial-options.js', array( 'jquery', 'media-editor' ), L_THEPLUS_VERSION, true );
+			wp_localize_script( 'tpae-testimonial-options', 'tpaeTestimonialOptions', array( 'title' => __( 'Upload Logo', 'the-plus-addons-for-elementor-page-builder' ) ) );
 		}
 
 		/**

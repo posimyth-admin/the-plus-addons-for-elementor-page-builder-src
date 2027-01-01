@@ -181,7 +181,7 @@ if ( ! class_exists( 'Tp_Widget_Recipes_Notice' ) ) {
 
 			$this->tp_styles();
 			?>
-			<div class="notice tpae-wr is-dismissible" role="region" aria-label="<?php echo esc_attr__( 'Widget Recipes for The Plus Addons', 'the-plus-addons-for-elementor-page-builder' ); ?>">
+			<div class="notice tpae-wr is-dismissible" data-tpae-action="theplus_widget_recipes_notice_dismiss" data-tpae-nonce="<?php echo esc_attr( $nonce ); ?>" role="region" aria-label="<?php echo esc_attr__( 'Widget Recipes for The Plus Addons', 'the-plus-addons-for-elementor-page-builder' ); ?>">
 
 				<div class="tpae-wr__hero">
 					<?php if ( $logo_url ) { ?>
@@ -208,30 +208,8 @@ if ( ! class_exists( 'Tp_Widget_Recipes_Notice' ) ) {
 					</span>
 				</div>
 			</div>
-			<script>
-				jQuery( document ).on( 'click', '.tpae-wr .notice-dismiss', function ( e ) {
-					e.preventDefault();
-
-					var $notice = jQuery( this ).closest( '.tpae-wr' );
-
-					$notice.addClass( 'tpae-wr--out' );
-					window.setTimeout( function () {
-						$notice.slideUp( 180, function () {
-							$notice.remove();
-						} );
-					}, 220 );
-
-					jQuery.ajax( {
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_widget_recipes_notice_dismiss',
-							security: "<?php echo esc_js( $nonce ); ?>"
-						}
-					} );
-				} );
-			</script>
 			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

@@ -248,7 +248,7 @@ if ( ! class_exists( 'Tp_Whats_New_Notice' ) ) {
 
 			$this->tp_styles();
 			?>
-			<div class="notice tpae-wn is-dismissible" role="region" aria-label="<?php echo esc_attr__( 'What is new in The Plus Addons for Elementor', 'the-plus-addons-for-elementor-page-builder' ); ?>">
+			<div class="notice tpae-wn is-dismissible" data-tpae-action="theplus_whats_new_notice_dismiss" data-tpae-nonce="<?php echo esc_attr( $nonce ); ?>" role="region" aria-label="<?php echo esc_attr__( 'What is new in The Plus Addons for Elementor', 'the-plus-addons-for-elementor-page-builder' ); ?>">
 
 				<?php if ( $logo_url ) { ?>
 					<span class="tpae-wn__mark">
@@ -275,18 +275,8 @@ if ( ! class_exists( 'Tp_Whats_New_Notice' ) ) {
 					</p>
 				</div>
 			</div>
-			<script>
-				// WordPress fades and removes the notice itself; this only saves the dismissal.
-				jQuery( document ).on( 'click', '.tpae-wn .notice-dismiss', function () {
-					var d = new FormData();
-					d.append( 'action', 'theplus_whats_new_notice_dismiss' );
-					d.append( 'security', "<?php echo esc_js( $nonce ); ?>" );
-					// keepalive: an admin who dismisses and moves straight on must not
-					// cancel the request, or the notice is back on the next screen.
-					fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: d, keepalive: true } );
-				} );
-			</script>
 			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

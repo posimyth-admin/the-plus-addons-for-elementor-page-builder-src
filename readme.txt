@@ -277,10 +277,10 @@ Each `.min.js` and `.min.css` file that we wrote has a readable copy next to it 
 
 **Angie integration (modules/ability/core-elementor/angie/ folder)**
 
-`tpae-angie-mcp-server.min.js` is built from `tpae-angie-mcp-server.js` in the same folder. To rebuild it, run these commands in that folder:
+`tpae-angie-mcp-server.min.js` is built from `tpae-angie-mcp-server.js` in the same folder. The library versions are pinned in the `package.json` and `package-lock.json` files of that folder in the public repository. To rebuild it, run these commands in that folder:
 
-`npm i esbuild @elementor/angie-sdk zod @modelcontextprotocol/sdk`
-`npx esbuild tpae-angie-mcp-server.js --bundle --format=esm --platform=browser --minify --define:process.env.NODE_ENV='"production"' --drop:console --drop:debugger --legal-comments=none --outfile=tpae-angie-mcp-server.min.js`
+`npm ci`
+`npm run build`
 
 It includes these libraries:
 

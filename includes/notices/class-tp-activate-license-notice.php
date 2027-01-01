@@ -98,7 +98,7 @@ if ( ! class_exists( 'Tp_Activate_License_Notice' ) ) {
 				$activate_url = $this->l_theplus_dashboard_url( 'theplus_welcome_page#/activate_pro' );
 			}
 
-			echo '<div class="notice notice-warning is-dismissible tpae-notice-show tpae-activate-license-promo" style="border-left-color: #6660EF;">
+			echo '<div class="notice notice-warning is-dismissible tpae-notice-show tpae-activate-license-promo" data-tpae-action="theplus_actlicense_notice_dismiss" data-tpae-type="tpae_activate_license_notice" data-tpae-nonce="' . esc_attr( $nonce ) . '" style="border-left-color: #6660EF;">
 				<div class="tp-notice-wrap" style="display: flex; column-gap: 12px; align-items: flex-start; padding: 15px 10px; position: relative; margin-left: 0;">
 
 					<div class="tp-tpae-logo" style="display: flex; padding-top: 14px;">
@@ -116,26 +116,7 @@ if ( ! class_exists( 'Tp_Activate_License_Notice' ) ) {
 				</div>
 			</div>';
 
-			?>
-			<script>
-				jQuery(document).on('click', '.tpae-activate-license-promo .notice-dismiss', function(e) {
-					e.preventDefault();
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_actlicense_notice_dismiss',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_activate_license_notice',
-						},
-						success: function(response) {
-							jQuery('.tpae-tpag-blocks-promo').hide();
-						}
-					});
-				});
-			</script>
-			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

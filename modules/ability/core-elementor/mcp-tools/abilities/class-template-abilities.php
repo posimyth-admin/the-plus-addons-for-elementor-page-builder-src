@@ -564,7 +564,11 @@ class Tpae_Elementor_MCP_Template_Abilities {
 		wp_set_object_terms( $post_id, $template_type, 'elementor_library_type' );
 
 		// Initialize with empty Elementor data.
-		$this->data->save_page_data( $post_id, array() );
+		$save_result = $this->data->save_page_data( $post_id, array() );
+
+		if ( is_wp_error( $save_result ) ) {
+			return $save_result;
+		}
 
 		return array(
 			'post_id'  => $post_id,
@@ -969,7 +973,11 @@ class Tpae_Elementor_MCP_Template_Abilities {
 		}
 
 		wp_set_object_terms( $post_id, 'popup', 'elementor_library_type' );
-		$this->data->save_page_data( $post_id, array() );
+		$save_result = $this->data->save_page_data( $post_id, array() );
+
+		if ( is_wp_error( $save_result ) ) {
+			return $save_result;
+		}
 
 		return array(
 			'post_id'  => $post_id,

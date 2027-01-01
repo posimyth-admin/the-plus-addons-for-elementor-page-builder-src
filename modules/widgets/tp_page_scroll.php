@@ -1126,9 +1126,9 @@ class L_ThePlus_Page_Scroll extends Plus_Widget_Base {
 							$elem_templates = apply_filters( 'wpml_object_id', $elem_templates, get_post_type( $elem_templates ), true );
 						}
 
-							$template_status = get_post_status( $elem_templates );
-						if ( 'publish' === $template_status ) {
-							$full_page_content .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $elem_templates, true ) );
+							$render_id = tpae_get_template_id( $elem_templates );
+						if ( $render_id ) {
+							$full_page_content .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) );
 						} else {
 							$full_page_content .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 						}

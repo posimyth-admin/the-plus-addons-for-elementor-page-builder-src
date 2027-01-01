@@ -3,6 +3,28 @@
 	var b = function(a, b) {
         return this.init(a, b)
     };
+	// fullPage.js writes these values into HTML, so none of them may open a tag or close an attribute.
+	var cleanText = function(v) {
+		return String(v == null ? '' : v).replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	};
+	var cleanAnchor = function(v) {
+		return String(v == null ? '' : v).replace(/[<>"]/g, '');
+	};
+	// The options the widget prints. Anything else in the attribute is ignored.
+	var widgetKeys = ['anchors', 'navigationTooltips', 'responsiveWidth', 'navigation', 'navigationPosition'];
+	var cleanOptions = function(el, o) {
+		o.navigationTooltips = Array.isArray(o.navigationTooltips) ? o.navigationTooltips.map(cleanText) : [];
+		o.anchors = Array.isArray(o.anchors) ? o.anchors.map(cleanAnchor) : [];
+		o.navigationPosition = 'left' === o.navigationPosition ? 'left' : 'right';
+		// Without options, fullPage.js reads the same values from the sections.
+		el.find('.section[data-tooltip]').each(function() {
+			this.setAttribute('data-tooltip', cleanText(this.getAttribute('data-tooltip')));
+		});
+		el.find('.section[data-anchor]').each(function() {
+			this.setAttribute('data-anchor', cleanAnchor(this.getAttribute('data-anchor')));
+		});
+		return o;
+	};
 	b.defaults = {
 		licenseKey: '845A4AB1-B87A4168-BA7C13F1-54120148',
 		navigationTooltips: !0,
@@ -30,7 +52,7 @@
 		 build: function() {
 			var b = a(this.el),c = this.options;
 			var uid = b.data('id');
-			b.fullpage(a.extend(!0, {}, this.options, {
+			b.fullpage(a.extend(!0, {}, cleanOptions(b, this.options), {
 				onLeave: function(b, c) {
 					var d = a(this);
 					//paginate
@@ -133,8 +155,13 @@
 	a.fn.PlusFullPage = function(c) {
         return this.map(function() {
             var d = a(this);            
-            var e, f = d.data('full-page-opt');
-            return f && (e = a.extend(!0, {}, c, f)),
+            var e, f = d.data('full-page-opt'), g = {};
+			a.each(widgetKeys, function(i, k) {
+				if (f && f[k] !== undefined) {
+					g[k] = f[k];
+				}
+			});
+            return f && (e = a.extend(!0, {}, c, g)),
             new b(d,e)
         })
     }

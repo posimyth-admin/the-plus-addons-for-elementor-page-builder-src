@@ -96,3 +96,16 @@ if ( ! function_exists( 'tpae_promo_notice' ) ) {
 		};
 	}
 }
+
+if ( ! function_exists( 'tpae_enqueue_notice_script' ) ) {
+
+	/**
+	 * Loads the script that saves a notice dismissal. Each notice carries its AJAX
+	 * action, nonce and type in data attributes.
+	 *
+	 * @since 6.6.9
+	 */
+	function tpae_enqueue_notice_script() {
+		wp_enqueue_script( 'tpae-admin-notices', L_THEPLUS_ASSETS_URL . 'js/admin/tpae-admin-notices.js', array( 'jquery' ), L_THEPLUS_VERSION, true );
+	}
+}

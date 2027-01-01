@@ -1692,7 +1692,7 @@ class L_ThePlus_Button extends Plus_Widget_Base {
 		$the_button .= '</div>';
 
 		if ( ! empty( $global_button_css ) ) {
-			$the_button .= '<style>' . $global_button_css . '</style>';
+			$the_button .= '<style>' . wp_strip_all_tags( $global_button_css ) . '</style>';
 		}
 
 		echo tpae_kses_widget( $the_button );

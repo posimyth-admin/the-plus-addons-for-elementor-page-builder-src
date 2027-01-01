@@ -538,6 +538,7 @@ final class L_Theplus_Element_Load {
 
 		add_filter( 'upload_mimes', array( $this, 'theplus_mime_types' ) );
 		add_filter( 'wp_handle_upload_prefilter', array( $this, 'theplus_sanitize_svg_upload' ) );
+		add_filter( 'wp_handle_sideload_prefilter', array( $this, 'theplus_sanitize_svg_upload' ) );
 
 		// Include some backend files.
 		add_action( 'admin_enqueue_scripts', array( $this, 'theplus_elementor_admin_css' ) );
@@ -546,12 +547,6 @@ final class L_Theplus_Element_Load {
 		// admin_footer never fires on frontend, and add_option idempotency
 		// checks still cost an alloptions lookup × 2 per request.
 		if ( is_admin() ) {
-			$get_notification = get_option( 'tpae_menu_notification' );
-
-			if ( $get_notification !== TPAE_MENU_NOTIFICETIONS ) {
-				add_action( 'admin_footer', array( $this, 'tpae_add_notificetion' ) );
-			}
-
 			add_option( 'tpae_menu_notification', '3' );
 			add_option( 'tpae_whats_new_notification', '3' );
 		}
@@ -676,6 +671,16 @@ final class L_Theplus_Element_Load {
 		$tp_admin_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check, no state change.
 		$tp_our_pages  = array( 'theplus_welcome_page', 'tpae-form-submissions' );
 
+		wp_enqueue_script( 'tpae-admin-menu', L_THEPLUS_ASSETS_URL . 'js/admin/tpae-admin-menu.js', array(), L_THEPLUS_VERSION, true );
+		wp_localize_script(
+			'tpae-admin-menu',
+			'tpaeAdminMenu',
+			array(
+				'badge'     => TPAE_MENU_NOTIFICETIONS !== get_option( 'tpae_menu_notification' ) ? '1' : '',
+				'dashboard' => 'theplus_welcome_page' === $tp_admin_page ? '1' : '',
+			)
+		);
+
 		if ( 'plugins.php' !== $hook && ! in_array( $tp_admin_page, $tp_our_pages, true ) ) {
 			return;
 		}
@@ -716,6 +721,9 @@ final class L_Theplus_Element_Load {
 
 	/**
 	 * Sanitize uploaded SVGs
+	 *
+	 * Files with known unsafe content are refused. Every other file is rebuilt by
+	 * Elementor's SVG sanitizer, which keeps only allowed elements and attributes.
 	 *
 	 * @since 6.3.16
 	 */
@@ -786,6 +794,31 @@ final class L_Theplus_Element_Load {
 				return $file;
 			}
 		}
+
+		if ( ! class_exists( '\Elementor\Core\Utils\Svg\Svg_Sanitizer' ) || ! class_exists( 'DOMDocument' ) || ! class_exists( 'SimpleXMLElement' ) ) {
+			$file['error'] = __( 'SVG uploads need the Elementor SVG sanitizer, which is not available on this site.', 'the-plus-addons-for-elementor-page-builder' );
+			return $file;
+		}
+
+		$clean = ( new \Elementor\Core\Utils\Svg\Svg_Sanitizer() )->sanitize( $contents );
+
+		if ( ! is_string( $clean ) || '' === trim( $clean ) ) {
+			$file['error'] = __( 'SVG file could not be sanitized.', 'the-plus-addons-for-elementor-page-builder' );
+			return $file;
+		}
+
+		if ( 'svgz' === $ext ) {
+			$clean = gzencode( $clean );
+		}
+
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Writes the cleaned SVG back to PHP's temporary upload file.
+		if ( false === $clean || false === file_put_contents( $file['tmp_name'], $clean ) ) {
+			$file['error'] = __( 'SVG file could not be sanitized.', 'the-plus-addons-for-elementor-page-builder' );
+			return $file;
+		}
+
+		clearstatcache( true, $file['tmp_name'] );
+		$file['size'] = strlen( $clean );
 
 		return $file;
 	}
@@ -972,25 +1005,6 @@ final class L_Theplus_Element_Load {
             );
         }
 
-	}
-
-	/**
-	 * The Plus Addon Menu Notifications icon
-	 *
-	 * @since 6.4.1
-	 */
-	public function tpae_add_notificetion() {
-
-		?>
-			<script type="text/javascript">
-				document.addEventListener('DOMContentLoaded', function() {
-					var menuItem = document.querySelector('#toplevel_page_theplus_welcome_page');
-					if (menuItem) {
-						menuItem.classList.add('tpae-admin-notice-active');
-					}
-				});
-			</script>
-		<?php
 	}
 }
 

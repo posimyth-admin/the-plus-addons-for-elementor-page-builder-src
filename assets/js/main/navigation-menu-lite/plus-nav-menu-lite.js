@@ -139,17 +139,18 @@ function theplus_ele_menu_clicking(){
 		var $plus_navigation = $scope.find('.plus-navigation-wrap');
         if($(".mobile-plus-toggle-menu", $scope).length > 0){
 			$(".mobile-plus-toggle-menu", $scope).on('click', function() {
-				var target = $(this).data("target");
+				// find() only reads selectors, while $() would build HTML from the attribute.
+				var target = String($(this).attr("data-target") || ""), $page = $(document);
 				var $toggle = $(this);
 				$toggle.toggleClass("plus-collapsed");
-				if ($(target +'.collapse:not(".in")').length) {
+				if ($page.find(target +'.collapse:not(".in")').length) {
 
-				  $(target +'.collapse:not(".in")').slideDown(400);
-				  $(target +'.collapse:not(".in")').addClass('in');
+				  $page.find(target +'.collapse:not(".in")').slideDown(400);
+				  $page.find(target +'.collapse:not(".in")').addClass('in');
 				  $toggle.attr('aria-expanded', 'true');
 				} else {
-				  $(target + '.collapse.in').slideUp(400);
-				  $(target +'.collapse.in').removeClass('in');
+				  $page.find(target + '.collapse.in').slideUp(400);
+				  $page.find(target +'.collapse.in').removeClass('in');
 				  $toggle.attr('aria-expanded', 'false');
 				}
 			});

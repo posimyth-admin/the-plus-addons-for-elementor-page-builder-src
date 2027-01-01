@@ -2632,8 +2632,6 @@ class ThePlus_Gravity_Form extends Plus_Widget_Base {
 		$gra_ajax    = ! empty( $settings['ajax'] );
 		$gra_compat  = ! empty( $settings['select'] ) ? $settings['select'] : 'gf_default';
 
-		$gf_global_inline = '';
-		$gf_text_inline   = '';
 		if ( 'gf_default' === $gra_compat && $gra_form_id > 0 && function_exists( 'gravity_form_enqueue_scripts' ) ) {
 			gravity_form_enqueue_scripts( $gra_form_id, $gra_ajax );
 
@@ -2644,8 +2642,8 @@ class ThePlus_Gravity_Form extends Plus_Widget_Base {
 			 * Re-emit gf_global inline as a safety net.
 			 */
 			if ( class_exists( '\GFCommon' ) && method_exists( '\GFCommon', 'gf_global' ) ) {
-				$gf_global_js     = \GFCommon::gf_global( false, false );
-				$gf_global_inline = '<script type="text/javascript">if (typeof gf_global === "undefined") { ' . $gf_global_js . ' }</script>';
+				$gf_global_js = \GFCommon::gf_global( false, false );
+				$this->add_gravity_inline_script( 'if (typeof gf_global === "undefined") { ' . $gf_global_js . ' }' );
 			}
 
 			/*
@@ -2686,15 +2684,13 @@ class ThePlus_Gravity_Form extends Plus_Widget_Base {
 						$gf_text_js .= "window['gf_text']['password_strong'] = '" . esc_js( __( 'Strong', 'the-plus-addons-for-elementor-page-builder' ) ) . "';";
 						$gf_text_js .= '}';
 
-						$gf_text_inline = '<script type="text/javascript">' . $gf_text_js . '</script>';
+						$this->add_gravity_inline_script( $gf_text_js );
 					}
 				}
 			}
 		}
 
 		$output  = '<div class="pt_plus_gravity_form ' . esc_attr( $animated_class ) . '" ' . $animation_attr . '>';
-		$output .= ( '' !== $gf_global_inline ) ? tpae_kses_keep( $gf_global_inline ) : '';
-		$output .= ( '' !== $gf_text_inline ) ? tpae_kses_keep( $gf_text_inline ) : '';
 		$output .= tpae_kses_keep( do_shortcode( $this->get_shortcode() ) );
 		$output .= '</div>';
 
@@ -2703,6 +2699,25 @@ class ThePlus_Gravity_Form extends Plus_Widget_Base {
 		} else {
 			echo tpae_kses_widget( $output );
 		}
+	}
+
+	/**
+	 * Adds a Gravity Forms fallback script before the Gravity Forms file, or to the
+	 * footer when that file is already printed.
+	 *
+	 * @since 6.6.9
+	 *
+	 * @param string $js JavaScript without script tags.
+	 */
+	private function add_gravity_inline_script( $js ) {
+		if ( wp_script_is( 'gform_gravityforms', 'registered' ) && ! wp_script_is( 'gform_gravityforms', 'done' ) ) {
+			wp_add_inline_script( 'gform_gravityforms', $js, 'before' );
+			return;
+		}
+
+		wp_register_script( 'tpae-gravity-fallback', false, array(), L_THEPLUS_VERSION, true );
+		wp_enqueue_script( 'tpae-gravity-fallback' );
+		wp_add_inline_script( 'tpae-gravity-fallback', $js );
 	}
 
 	/**
@@ -2715,7 +2730,7 @@ class ThePlus_Gravity_Form extends Plus_Widget_Base {
 		$settings = $this->get_settings();
 
 		$gra_form    = ! empty( $settings['gravity_form'] ) ? $settings['gravity_form'] : '0';
-		$gra_form_dm = ! empty( $settings['gravity_form_dm'] ) ? $settings['gravity_form_dm'] : '';
+		$gra_form_dm = ! empty( $settings['gravity_form_dm'] ) ? absint( $settings['gravity_form_dm'] ) : 0;
 
 		$compatibillty = ! empty( $settings['select'] ) ? $settings['select'] : 'gf_default';
 

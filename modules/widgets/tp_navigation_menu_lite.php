@@ -2555,11 +2555,11 @@ class ThePlus_Navigation_Menu_Lite extends Plus_Widget_Base {
 
 						$mobile_navbar_template = ! empty( $settings['mobile_navbar_template'] ) ? $settings['mobile_navbar_template'] : '';
 
-						$template_status = get_post_status( $mobile_navbar_template );
+						$render_id = tpae_get_template_id( $mobile_navbar_template );
 
 						if ( 'template-menu' === $menu_content && ! empty( $mobile_navbar_template ) ) {
-							if ( 'publish' === $template_status ) {
-								echo tpae_kses_widget( '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $mobile_navbar_template, true ) ) . '</div>' );
+							if ( $render_id ) {
+								echo tpae_kses_widget( '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) ) . '</div>' );
 							} else {
 								echo '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 							}
@@ -2737,9 +2737,9 @@ class ThePlus_Navigation_Menu_Lite extends Plus_Widget_Base {
 								$item['blockTemp'] = apply_filters( 'wpml_object_id', $item['blockTemp'], get_post_type( $item['blockTemp'] ), true );
 							}
 
-							$template_status = get_post_status( $item['blockTemp'] );
-							if ( 'publish' === $template_status ) {
-								$start_Li .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $item['blockTemp'], true ) ) . '</div>';
+							$render_id = tpae_get_template_id( $item['blockTemp'] );
+							if ( $render_id ) {
+								$start_Li .= '<div class="plus-content-editor">' . tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) ) . '</div>';
 							} else {
 								$start_Li .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 							}

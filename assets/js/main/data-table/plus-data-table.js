@@ -17,6 +17,8 @@
                 }),
                 i = !0);
                 var o = a(".elementor-element-" + n + " #" + t[0].id).data("searchable-label");
+                // DataTables prints this label as HTML, so pass it as escaped text.
+                o = a("<div>").text(o == null ? "" : o).html();
                 if (d || r || i)
                     a("#" + t[0].id).DataTable({
                         paging: r,

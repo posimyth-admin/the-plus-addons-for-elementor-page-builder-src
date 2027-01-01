@@ -1,0 +1,18 @@
+{
+  "name": "tpae-angie-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds tpae-angie-mcp-server.min.js from tpae-angie-mcp-server.js.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "esbuild tpae-angie-mcp-server.js --bundle --format=esm --platform=browser --minify --define:process.env.NODE_ENV='\"production\"' --drop:console --drop:debugger --legal-comments=eof --outfile=tpae-angie-mcp-server.min.js"
+  },
+  "dependencies": {
+    "@elementor/angie-sdk": "1.7.3",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

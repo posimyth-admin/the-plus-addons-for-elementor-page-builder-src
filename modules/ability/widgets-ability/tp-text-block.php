@@ -305,6 +305,10 @@ if (!function_exists('tpae_mcp_save_elementor_page_data')) {
             return $data;
         }
 
+        if (!$document->is_editable_by_current_user()) {
+            return new WP_Error('forbidden', __('You are not allowed to edit this page.', 'the-plus-addons-for-elementor-page-builder'));
+        }
+
         /*
          * Document::save() writes the rendered HTML into post_content but leaves
          * _elementor_edit_mode empty, so the next write to a new page would fail the
@@ -329,19 +333,7 @@ if (!function_exists('tpae_mcp_save_elementor_page_data')) {
             }
         }
         if ($result === false) {
-            $json = wp_json_encode($data);
-            if ($json === false) {
-                return new WP_Error('json_encode_failed', __('Failed to encode Elementor data.', 'the-plus-addons-for-elementor-page-builder'));
-            }
-
-            update_post_meta($post_id, '_elementor_data', wp_slash($json));
-            update_post_meta($post_id, '_elementor_edit_mode', 'builder');
-
-            if (defined('ELEMENTOR_VERSION')) {
-                update_post_meta($post_id, '_elementor_version', ELEMENTOR_VERSION);
-            }
-
-            delete_post_meta($post_id, '_elementor_css');
+            return new WP_Error('save_failed', __('Elementor did not save this page. Check that your user can edit it.', 'the-plus-addons-for-elementor-page-builder'));
         }
 
         return true;

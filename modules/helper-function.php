@@ -309,11 +309,11 @@ class L_Theplus_Navigation_NavWalker extends \Walker_Nav_Menu {
 
 			if ( 'plus-mega-menu' == $item->object ) {
 
-				$page_data = get_post( $item->object_id );
-				if ( ! empty( $page_data ) && isset( $page_data->post_status ) && strcmp( $page_data->post_status, 'publish' ) === 0 ) {
+				$render_id = tpae_get_template_id( $item->object_id );
+				if ( $render_id ) {
 
 					$elementor_instance = \Elementor\Plugin::instance();
-					$content            = $elementor_instance->frontend->get_builder_content_for_display( $item->object_id, true );
+					$content            = $elementor_instance->frontend->get_builder_content_for_display( $render_id, true );
 					$item_output       .= '<div class="plus-megamenu-content">' . $content . '</div>';
 
 				}
@@ -828,6 +828,35 @@ function tpae_kses_keep( $html, $op = 'add', $tokens = array() ) {
 	$kept[ $token ] = (string) $html;
 
 	return $token;
+}
+
+/**
+ * Get the ID of a template a widget may print on the page.
+ *
+ * The ID that is checked is the ID that is returned, so callers must render
+ * the returned value. Only published templates without a password are allowed.
+ *
+ * @since 6.6.9
+ *
+ * @param int|string $template Template ID, or an [elementor-template id="123"] shortcode.
+ * @return int Template ID, or 0 when it must not be shown.
+ */
+function tpae_get_template_id( $template ) {
+	$template_id = 0;
+
+	if ( is_numeric( $template ) ) {
+		$template_id = absint( $template );
+	} elseif ( is_string( $template ) && preg_match( '/id="(\d+)"/', $template, $matches ) ) {
+		$template_id = absint( $matches[1] );
+	}
+
+	$template_post = $template_id ? get_post( $template_id ) : null;
+
+	if ( ! $template_post || 'publish' !== get_post_status( $template_post ) || '' !== $template_post->post_password ) {
+		return 0;
+	}
+
+	return $template_id;
 }
 
 /**

@@ -11,6 +11,10 @@
             tp_load_counterdown(){
                 let GetBasic = (this.container[0] && this.container[0].dataset && this.container[0].dataset.basic) ? JSON.parse(this.container[0].dataset.basic) : '',                    
                     style = GetBasic.style;
+                    // The ID is written into markup below, so keep only ID characters.
+                    if( GetBasic && GetBasic.widgetid ){
+                        GetBasic.widgetid = String(GetBasic.widgetid).replace(/[^\w-]/g, '');
+                    }
                     this.Basic = GetBasic;
                     this.GetClassList = (this.container[0] && this.container[0].dataset && this.container[0].dataset.classlist) ? JSON.parse(this.container[0].dataset.classlist) : '';
 
@@ -157,7 +161,9 @@
             }
 
             tp_progressbar_settext(content, Number, Data){
-                content.setText(`<span class="number">${Number}</span><span class="label">${Data}</span>`);
+                // setText() writes HTML. The label comes from a data attribute, so it must not open a tag.
+                let Label = String(Data == null ? '' : Data).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                content.setText(`<span class="number">${Number}</span><span class="label">${Label}</span>`);
             }
 
             tp_style3_styleobj(){

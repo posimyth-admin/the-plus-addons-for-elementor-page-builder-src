@@ -363,59 +363,8 @@ if ( ! class_exists( 'Tpae_Dashboard_Meta' ) ) {
 				}
 			}
 
-			add_action( 'admin_footer', array( $this, 'tpae_link_in_new_tab' ) );
-
 			// Hook to modify the submenu head title.
 			add_action( 'admin_menu', array( $this, 'tpae_submenu_head_title' ), 101 );
-
-			global $pagenow;
-
-			if ( $pagenow === 'admin.php' && isset( $_GET['page'] ) && 'theplus_welcome_page' === $_GET['page'] ) {
-				add_action( 'admin_footer', array( $this, 'tpae_highlight_submenu_js' ) );
-			}
-		}
-
-		public function tpae_highlight_submenu_js() {
-			?>
-			<script type="text/javascript">
-				document.addEventListener('DOMContentLoaded', function() {
-					function setActiveSubmenu() {
-						var hash = window.location.hash;
-						var menuLinks = document.querySelectorAll('#toplevel_page_theplus_welcome_page .wp-submenu a');
-
-						menuLinks.forEach(function(link) {
-							link.parentElement.classList.remove('current');
-
-							if ( !hash ) {
-								if (link.getAttribute('href') === 'admin.php?page=theplus_welcome_page' || link.getAttribute('href') === 'admin.php?page=theplus_welcome_page#/'){
-									link.parentElement.classList.add('current');
-								}
-							} else if ( '#/' === hash ) {
-								if (link.getAttribute('href') === 'admin.php?page=theplus_welcome_page' || link.getAttribute('href') === 'admin.php?page=theplus_welcome_page#/'){
-									link.parentElement.classList.add('current');
-								}
-							} else if ('#/upgrade_now' === hash) {
-								if (link.getAttribute('href') === 'https://theplusaddons.com/pricing?utm_source=wpbackend&utm_medium=dashboard&utm_campaign=plussettings'){
-									link.parentElement.classList.add('current');
-								}
-							}else {
-								let getLink = link.getAttribute('href').includes(hash);
-								if (hash.includes('?')) {
-									hash = hash.split('?')[0];
-								}
-
-								if (hash && link.getAttribute('href').includes(hash)) {
-									link.parentElement.classList.add('current');
-								}
-							}
-						});
-					}
-
-					setActiveSubmenu();
-					window.addEventListener('hashchange', setActiveSubmenu);
-				});
-			</script>
-			<?php
 		}
 
 		/**
@@ -430,25 +379,6 @@ if ( ! class_exists( 'Tpae_Dashboard_Meta' ) ) {
 				$submenu['theplus_welcome_page'][0][0] = esc_html__( 'Dashboard', 'the-plus-addons-for-elementor-page-builder' );
 				$submenu['theplus_welcome_page'][0][2] = 'admin.php?page=theplus_welcome_page#/';
 			}
-		}
-
-		/**
-		 * Open Link in New Tab WordPress Menu
-		 *
-		 * @since 6.0.0
-		 */
-		public function tpae_link_in_new_tab() {
-			?>
-			<script type="text/javascript">
-				document.addEventListener('DOMContentLoaded', function() {
-					var upgradeLink = document.querySelector('a[href*="https://theplusaddons.com/pricing"]');
-					if ( upgradeLink ) {
-						upgradeLink.setAttribute('target', '_blank');
-						upgradeLink.setAttribute('rel', 'noopener noreferrer');
-					}
-				});
-			</script>
-			<?php
 		}
 
 		/**

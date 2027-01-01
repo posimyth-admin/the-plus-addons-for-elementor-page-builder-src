@@ -1,6 +1,6 @@
 <?php
 /**
- * TPAE <-> Angie bridge (PROTOTYPE).
+ * TPAE <-> Angie bridge.
  *
  * Bridges TPAE's WP-Abilities to Elementor's in-editor "Angie" AI assistant,
  * modelled on Elementor's ACF reference module and the UAE/HFE implementation
@@ -18,8 +18,7 @@
  * OPTIONAL CURATION layer: it gives Angie a reduced, safer tool surface. To avoid Angie
  * seeing a tool twice (once auto-discovered, once via this bridge), any ability exposed
  * here must be reclassified OFF `mcp.type=tool` at registration so Angie's generic
- * discovery skips it - see README.md in this folder. This prototype does NOT change the
- * abilities' mcp.type; it demonstrates the bridge mechanics only.
+ * discovery skips it. class-tp-ability-main.php does that.
  *
  * @package The Plus Addons
  * @since   6.5.2

@@ -1791,10 +1791,10 @@ class L_ThePlus_Switcher extends Plus_Widget_Base {	// public $tp_doc = '';
 			}
 
 			if ( 'template' === $content_a_source && 'manually' === $content_template_type ) {
-				$template_status = $this->get_elementor_template_status( $content_template_id );
+				$render_id = tpae_get_template_id( $content_template_id );
 
-				if ( 'publish' === $template_status ) {
-					$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( substr( $content_template_id, 24, -2 ), true ) );
+				if ( $render_id ) {
+					$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) );
 				} else {
 					$switcher .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 				}
@@ -1812,10 +1812,10 @@ class L_ThePlus_Switcher extends Plus_Widget_Base {	// public $tp_doc = '';
 						$content_a_template = apply_filters( 'wpml_object_id', $content_a_template, get_post_type( $content_a_template ), true );
 					}
 
-					$template_a_status = get_post_status( $content_a_template );
+					$render_id = tpae_get_template_id( $content_a_template );
 
-					if ( 'publish' === $template_a_status ) {
-						$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $content_a_template, true ) );
+					if ( $render_id ) {
+						$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) );
 					} else {
 						$switcher .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 					}
@@ -1832,10 +1832,10 @@ class L_ThePlus_Switcher extends Plus_Widget_Base {	// public $tp_doc = '';
 
 			if ( 'template' === $content_b_source && 'manually' === $content_b_template_type && ! empty( $content_b_template_id ) ) {
 
-				$template_b_status = get_post_status( $content_b_template_id );
+				$render_id = tpae_get_template_id( $content_b_template_id );
 
-				if ( 'publish' === $template_b_status ) {
-					$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( substr( $content_b_template_id, 24, -2 ), true ) );
+				if ( $render_id ) {
+					$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) );
 				} else {
 					$switcher .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 				}
@@ -1853,10 +1853,10 @@ class L_ThePlus_Switcher extends Plus_Widget_Base {	// public $tp_doc = '';
 						$content_b_template = apply_filters( 'wpml_object_id', $content_b_template, get_post_type( $content_b_template ), true );
 					}
 
-					$template_b_status = get_post_status( $content_b_template );
+					$render_id = tpae_get_template_id( $content_b_template );
 
-					if ( 'publish' === $template_b_status ) {
-						$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $content_b_template, true ) );
+					if ( $render_id ) {
+						$switcher .= tpae_kses_keep( L_Theplus_Element_Load::elementor()->frontend->get_builder_content_for_display( $render_id, true ) );
 					} else {
 						$switcher .= '<div class="tab-preview-template-notice"><div class="preview-temp-notice-heading">' . esc_html__( 'Unauthorized Access', 'the-plus-addons-for-elementor-page-builder' ) . '</b></div><div class="preview-temp-notice-desc"><b>' . esc_html__( 'Note :', 'the-plus-addons-for-elementor-page-builder' ) . '</b> ' . esc_html__( 'You need to upgrade your permissions to Editor or Administrator level to update this option.', 'the-plus-addons-for-elementor-page-builder' ) . '</div></div>';
 					}
@@ -1894,25 +1894,6 @@ class L_ThePlus_Switcher extends Plus_Widget_Base {	// public $tp_doc = '';
 			}
 		}
 		echo tpae_kses_widget( $css_rule . $switcher );
-	}
-
-	/**
-	 * Render content_template.
-	 *
-	 * @since 6.1.2
-	 */
-	public function get_elementor_template_status( $shortcode ) {
-		// Match the ID from the shortcode using regex
-		if ( preg_match( '/id="(\d+)"/', $shortcode, $matches ) ) {
-			$content_template_id = intval( $matches[1] ); // Extract and sanitize the ID
-
-			// Call get_post_status function
-			$template_status = get_post_status( $content_template_id );
-
-			return $template_status;
-		}
-
-		return 'Invalid shortcode or ID not found';
 	}
 
 	/**

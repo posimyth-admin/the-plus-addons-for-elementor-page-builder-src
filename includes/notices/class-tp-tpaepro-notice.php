@@ -102,7 +102,7 @@ if ( ! class_exists( 'Tp_Tpaepro_Notice' ) ) {
 			}
 
 			if ( defined( 'L_THEPLUS_VERSION' ) && ! defined( 'THEPLUS_VERSION' ) ) {
-				echo '<div class="notice notice-info is-dismissible tpae-notice-show tpae-pro-promo" style="border-left-color: #6660EF;">
+				echo '<div class="notice notice-info is-dismissible tpae-notice-show tpae-pro-promo" data-tpae-action="theplus_pro_dismiss_promo" data-tpae-type="tpae_pro_notice" data-tpae-nonce="' . esc_attr( $nonce ) . '" style="border-left-color: #6660EF;">
 					<div class="tp-notice-wrap" style="display: flex; column-gap: 12px; align-items: flex-start; padding: 15px 10px; position: relative; margin-left: 0;">
 
 						<div class="tp-tpae-logo" style="display: flex; padding-top: 14px;">
@@ -122,26 +122,7 @@ if ( ! class_exists( 'Tp_Tpaepro_Notice' ) ) {
 				</div>';
 			}
 
-			?>
-			<script>
-				jQuery(document).on('click', '.tpae-pro-promo .notice-dismiss', function(e) {
-					e.preventDefault();
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_pro_dismiss_promo',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_pro_notice',
-						},
-						success: function(response) {
-							jQuery('.tpae-pro-promo').hide();
-						}
-					});
-				});
-			</script>
-			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

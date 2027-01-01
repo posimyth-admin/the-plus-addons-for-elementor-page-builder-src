@@ -3097,7 +3097,7 @@ class L_ThePlus_Plus_Form extends Plus_Widget_Base {
 		}
 
 		if ( ! empty( $global_form_button_css ) ) {
-			$form_markup .= '<style>' . $global_form_button_css . '</style>';
+			$form_markup .= '<style>' . wp_strip_all_tags( $global_form_button_css ) . '</style>';
 		}
 
 		if ( 'yes' === $form_title_display ) {

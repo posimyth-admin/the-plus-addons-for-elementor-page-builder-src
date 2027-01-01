@@ -110,7 +110,7 @@ if ( ! class_exists( 'Tp_Ask_Review_Notice' ) ) {
 				return;
 			}
 
-			echo '<div class="notice notice-info is-dismissible tpae-notice-show tpae-ask-review" style="border-left-color: #6660EF;">
+			echo '<div class="notice notice-info is-dismissible tpae-notice-show tpae-ask-review" data-tpae-action="theplus_askreview_notice_dismiss" data-tpae-type="tpae_ask_review_notice" data-tpae-nonce="' . esc_attr( $nonce ) . '" style="border-left-color: #6660EF;">
 					<div class="tp-nexter-werp" style="display: flex; column-gap: 12px; align-items: flex-start; padding: 15px 10px; position: relative; margin-left: 0;">
 
 						<div class="tp-notice-wrap" style="display: flex; padding-top: 14px;">
@@ -123,58 +123,14 @@ if ( ! class_exists( 'Tp_Ask_Review_Notice' ) ) {
 
 							<div class="tp-tpae-button" style="margin-top: 10px;">
 								<a href="https://wordpress.org/support/plugin/the-plus-addons-for-elementor-page-builder/reviews/#new-post" class="button" target="_blank" rel="noopener noreferrer" style="margin-right: 10px; background: #6660EF; color: #fff;">' . esc_html__( 'Leave a Review', 'the-plus-addons-for-elementor-page-builder' ) . '</a>
-								<button type="button" class="button maybe-later" style="margin-right: 10px; color: #6660EF; background: #fff; border: #6660EF 1px solid">' . esc_html__( 'Maybe Later', 'the-plus-addons-for-elementor-page-builder' ) . '</button>
-								<button type="button" class="button already-done" style="margin-right: 10px; color: #6660EF; background: #fff; border: #6660EF 1px solid">' . esc_html__( 'Already Done', 'the-plus-addons-for-elementor-page-builder' ) . '</button>
+								<button type="button" class="button maybe-later" data-tpae-dismiss="tpae_review_notice_later" style="margin-right: 10px; color: #6660EF; background: #fff; border: #6660EF 1px solid">' . esc_html__( 'Maybe Later', 'the-plus-addons-for-elementor-page-builder' ) . '</button>
+								<button type="button" class="button already-done" data-tpae-dismiss="tpae_ask_review_notice" style="margin-right: 10px; color: #6660EF; background: #fff; border: #6660EF 1px solid">' . esc_html__( 'Already Done', 'the-plus-addons-for-elementor-page-builder' ) . '</button>
 							</div>
 						</div>
 					</div>
 				</div>';
 
-			?>
-			<script>
-				jQuery(document).on('click', '.tpae-ask-review .notice-dismiss,.tpae-ask-review .button.already-done', function(e) {
-					e.preventDefault();
-
-					var $notice = jQuery(this).closest('.tpae-ask-review');
-
-					$notice.fadeTo(100, 0, function () {
-						$notice.slideUp(100, function () {
-							$notice.remove();
-						});
-					});
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_askreview_notice_dismiss',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_ask_review_notice',
-						},
-						success: function(response) {
-							jQuery('.tpae-ask-review').hide();
-						}
-					});
-				});
-
-				jQuery(document).on('click', '.tpae-ask-review .button.maybe-later', function(e) {
-					e.preventDefault();
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_askreview_notice_dismiss',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_review_notice_later',
-						},
-						success: function(response) {
-							jQuery('.tpae-ask-review').hide();
-						}
-					});
-				});
-			</script>
-			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

@@ -272,6 +272,13 @@ class Tpae_Elementor_MCP_Data {
 			return $data;
 		}
 
+		if ( ! $document->is_editable_by_current_user() ) {
+			return new \WP_Error(
+				'forbidden',
+				__( 'You are not allowed to edit this page.', 'the-plus-addons-for-elementor-page-builder' )
+			);
+		}
+
 		/*
 		 * Document::save() writes the rendered HTML into post_content but leaves
 		 * _elementor_edit_mode empty, so the next write to a new page would fail the
@@ -298,33 +305,10 @@ class Tpae_Elementor_MCP_Data {
 		}
 
 		if ( false === $result ) {
-			// Fallback: direct meta write for non-browser contexts (CLI, REST proxy).
-			$json = wp_json_encode( $data );
-
-			if ( false === $json ) {
-				return new \WP_Error(
-					'json_encode_failed',
-					__( 'Failed to encode element data as JSON.', 'the-plus-addons-for-elementor-page-builder' )
-				);
-			}
-
-			update_post_meta( $post_id, '_elementor_data', wp_slash( $json ) );
-
-			// Ensure Elementor meta flags are set.
-			update_post_meta( $post_id, '_elementor_edit_mode', 'builder' );
-
-			if ( defined( 'ELEMENTOR_VERSION' ) ) {
-				update_post_meta( $post_id, '_elementor_version', ELEMENTOR_VERSION );
-			}
-
-			// Invalidate Elementor CSS cache so it regenerates on next page view.
-			delete_post_meta( $post_id, '_elementor_css' );
-
-			$upload_dir = wp_get_upload_dir();
-			$css_path   = $upload_dir['basedir'] . '/elementor/css/post-' . $post_id . '.css';
-			if ( file_exists( $css_path ) ) {
-				wp_delete_file( $css_path );
-			}
+			return new \WP_Error(
+				'save_failed',
+				__( 'Elementor did not save this page. Check that your user can edit it.', 'the-plus-addons-for-elementor-page-builder' )
+			);
 		}
 
 		return true;
@@ -374,17 +358,10 @@ class Tpae_Elementor_MCP_Data {
 		}
 
 		if ( false === $result ) {
-			// Fallback: merge settings into existing page settings meta.
-			$existing = get_post_meta( $post_id, '_elementor_page_settings', true );
-			if ( ! is_array( $existing ) ) {
-				$existing = array();
-			}
-
-			$merged = array_merge( $existing, $settings );
-			update_post_meta( $post_id, '_elementor_page_settings', $merged );
-
-			// Invalidate CSS cache.
-			delete_post_meta( $post_id, '_elementor_css' );
+			return new \WP_Error(
+				'save_failed',
+				__( 'Elementor did not save this page. Check that your user can edit it.', 'the-plus-addons-for-elementor-page-builder' )
+			);
 		}
 
 		return true;

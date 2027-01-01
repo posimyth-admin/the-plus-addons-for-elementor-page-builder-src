@@ -65,7 +65,7 @@
 								}
 							}, { offset: animate_offset } );
 							if(c){
-								$('head').append("<style type='text/css'>."+id+" .animated-columns.animation-done{opacity:1;}</style>")
+								$('head').append("<style type='text/css'>."+String(id||"").replace(/[^\w-]/g,"")+" .animated-columns.animation-done{opacity:1;}</style>")
 							}
 							
 							}else if(p.data("animate-columns")=="columns"){
@@ -93,7 +93,7 @@
 								}, { offset: animate_offset } );
 							});
 							if(c){
-								$('head').append("<style type='text/css'>."+id+" .animated-columns.animation-done{opacity:1;}</style>")
+								$('head').append("<style type='text/css'>."+String(id||"").replace(/[^\w-]/g,"")+" .animated-columns.animation-done{opacity:1;}</style>")
 							}
 							}else{
 							var b = $(this);

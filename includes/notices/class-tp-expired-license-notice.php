@@ -130,7 +130,7 @@ if ( ! class_exists( 'Tp_Expired_License_Notice' ) ) {
 				return;
 			}
 
-			echo '<div class="notice notice-error is-dismissible tpae-notice-show tpae-expired-license-notice" style="border-left-color: #6660EF;">
+			echo '<div class="notice notice-error is-dismissible tpae-notice-show tpae-expired-license-notice" data-tpae-action="theplus_explicense_notice_dismiss" data-tpae-type="tpae_expired_license_notice" data-tpae-nonce="' . esc_attr( $nonce ) . '" style="border-left-color: #6660EF;">
 				<div class="tp-notice-wrap" style="display: flex; column-gap: 12px; align-items: flex-start; padding: 15px 10px; position: relative; margin-left: 0;">
 
 					<div class="tp-tpae-logo" style="display: flex; padding-top: 14px;">
@@ -148,26 +148,7 @@ if ( ! class_exists( 'Tp_Expired_License_Notice' ) ) {
 				</div>
 			</div>';
 
-			?>
-			<script>
-				jQuery(document).on('click', '.tpae-expired-license-notice .notice-dismiss', function(e) {
-					e.preventDefault();
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_explicense_notice_dismiss',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_expired_license_notice',
-						},
-						success: function(response) {
-							jQuery('.tpae-expired-license-notice').hide();
-						}
-					});
-				});
-			</script>
-			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**
@@ -189,7 +170,7 @@ if ( ! class_exists( 'Tp_Expired_License_Notice' ) ) {
 				return;
 			}
 
-			echo '<div class="notice notice-warning is-dismissible tpae-notice-show tpae-expired-license-week" style="border-left-color: #6660EF;">
+			echo '<div class="notice notice-warning is-dismissible tpae-notice-show tpae-expired-license-week" data-tpae-action="theplus_explicense_notice_dismiss" data-tpae-type="tpae_expired_license_week_notice" data-tpae-nonce="' . esc_attr( $nonce ) . '" style="border-left-color: #6660EF;">
 				<div class="tp-notice-wrap" style="display: flex; column-gap: 12px; align-items: flex-start; padding: 15px 10px; position: relative; margin-left: 0;">
 
 					<div class="tp-tpae-logo" style="display: flex; padding-top: 14px;">
@@ -207,26 +188,7 @@ if ( ! class_exists( 'Tp_Expired_License_Notice' ) ) {
 				</div>
 			</div>';
 
-			?>
-			<script>
-				jQuery(document).on('click', '.tpae-expired-license-week .notice-dismiss', function(e) {
-					e.preventDefault();
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_explicense_notice_dismiss',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_expired_license_week_notice',
-						},
-						success: function(response) {
-							jQuery('.tpae-expired-license-week').hide();
-						}
-					});
-				});
-			</script>
-			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**
@@ -248,7 +210,7 @@ if ( ! class_exists( 'Tp_Expired_License_Notice' ) ) {
 				return;
 			}
 
-			echo '<div class="notice notice-info is-dismissible tpae-notice-show tpae-expired-license-month" style="border-left-color: #6660EF;">
+			echo '<div class="notice notice-info is-dismissible tpae-notice-show tpae-expired-license-month" data-tpae-action="theplus_explicense_notice_dismiss" data-tpae-type="tpae_expired_license_month_notice" data-tpae-nonce="' . esc_attr( $nonce ) . '" style="border-left-color: #6660EF;">
 				<div class="tp-notice-wrap" style="display: flex; column-gap: 12px; align-items: flex-start; padding: 15px 10px; position: relative; margin-left: 0;">
 
 					<div class="tp-tpae-logo" style="display: flex; padding-top: 14px;">
@@ -266,26 +228,7 @@ if ( ! class_exists( 'Tp_Expired_License_Notice' ) ) {
 				</div>
 			</div>';
 
-			?>
-			<script>
-				jQuery(document).on('click', '.tpae-expired-license-month .notice-dismiss', function(e) {
-					e.preventDefault();
-
-					jQuery.ajax({
-						url: ajaxurl,
-						type: 'POST',
-						data: {
-							action: 'theplus_explicense_notice_dismiss',
-							security: "<?php echo esc_html( $nonce ); ?>",
-							type: 'tpae_expired_license_month_notice',
-						},
-						success: function(response) {
-							jQuery('.tpae-expired-license-month').hide();
-						}
-					});
-				});
-			</script>
-			<?php
+			tpae_enqueue_notice_script();
 		}
 
 		/**

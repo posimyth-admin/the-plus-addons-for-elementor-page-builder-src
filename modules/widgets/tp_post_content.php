@@ -524,10 +524,14 @@ class ThePlus_Post_Content extends Plus_Widget_Base {
 
 					global $current_screen;
 					if ( isset( $current_screen ) && method_exists( $current_screen, 'is_block_editor' ) && $current_screen->is_block_editor() ) {
-						$content = wp_strip_all_tags( get_the_content( '', true, $post ) );
+						$content = wp_strip_all_tags( get_the_content( '', true, $post_id ) );
 					} else {
 						$post = get_post( $post_id );
 						if ( ! $post || 'nxt_builder' === $post->post_type ) {
+							return '';
+						}
+
+						if ( 'publish' !== $post->post_status && ! current_user_can( 'read_post', $post->ID ) ) {
 							return '';
 						}
 
@@ -573,6 +577,12 @@ class ThePlus_Post_Content extends Plus_Widget_Base {
 								$post = get_post( $preview_id );
 
 								if ( ! $post ) {
+									return;
+								}
+
+								/* The preview post comes from a saved setting, so check that this visitor may read it. */
+								$is_public = is_post_publicly_viewable( $post ) && '' === $post->post_password;
+								if ( ! $is_public && ! current_user_can( 'read_post', $post->ID ) ) {
 									return;
 								}
 							}
