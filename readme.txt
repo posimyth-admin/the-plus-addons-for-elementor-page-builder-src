@@ -1,4 +1,4 @@
-=== The Plus Addons for Elementor - Mega Menu, Header Footer, Post Grid, AI Widgets & Templates ===
+=== The Plus Addons for Elementor ===
 Contributors: posimyththemes, parthh2510, sandip111, sagarpatel124
 Tags: elementor addons, elementor templates, mega menu, woocommerce, elementor widgets
 Requires at least: 6.8
@@ -37,30 +37,7 @@ Connect ChatGPT, Claude, Cursor or any MCP-compatible AI agent - including WordP
 
 ### ⚖️ Free vs Pro - What You Get
 
-<strong>✅ Included Free (35+ widgets & extensions)</strong>
-
-* Blog / CPT Single-Page Builder
-* Post Listing - Grid, Masonry, Metro & Carousel
-* Image Gallery, Team, Testimonials & Client Logos
-* Accordion, Tabs, Flip Box, Info Box, Pricing Table & Countdown
-* Form Builder & Form stylers - Contact Form 7, WPForms, Gravity, Ninja & Everest
-* Dynamic Tags for Elementor
-* Cross-Domain Copy & Paste, Dark Mode, Glass Morphism, Equal Height & Wrapper Link
-* Full Page Scroll, Video Player, Age Gate & Advanced Text Block
-* Facebook & Google Reviews · One-Click Auto Widget Scanner
-* 80+ AI abilities (MCP) with built-in design skills to control widgets by prompt
-
-<strong>⭐ Pro Unlocks (120+ widgets total)</strong>
-
-* WooCommerce Store Builder - Cart, Checkout, My Account, Thank You & Single Product
-* Vertical & Horizontal Mega Menu Builder
-* Header & Footer Builder + Navigation Builder
-* Popup Builder & Display / Conditional Rules
-* Login, Signup & Password Reset Forms
-* Custom Loop Skin Builder for Posts, CPT & Products
-* Ajax Search Bar + 15 Filters · Data Table · Social Feeds (6 platforms)
-* Horizontal Scroll, Image Scroll Sequence, Lottie, Off-Canvas & Timeline
-* White Label · Facebook Pixel & Google Events 4 Tracker
+The free version includes 35+ widgets and extensions, and Pro takes the total to 120+. Both are listed in full below.
 
 <strong>[See the full Free vs Pro comparison →](https://theplusaddons.com/free-vs-pro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
@@ -105,17 +82,7 @@ Build popups directly in Elementor with multiple popup types and display conditi
 * <em>"Excellent Product & Great Support"</em> - Rami Michaeli
 * <em>"Great plugin and great support"</em> - lachamade
 
-<strong>From top YouTubers & bloggers</strong>
-
-* <em>"This might be the only Elementor Addon you ever need"</em> - [WP Learning Lab](https://www.youtube.com/watch?v=kXmAQqdkVtg)
-* <em>"An amazing plugin,i think it is a kind of full pack addon for elementor"</em> - [GO TECH UG](https://www.youtube.com/watch?v=2bdeeu6sZPw)
-* <em>"The Plus Addons for Elementor is definitely one of the best addons that are available as of today for Elementor Page Builder."</em> - [DriodCrunch](https://droidcrunch.com/the-plus-addons-for-elementor-review/)
-
 Read more real reviews from our users on [WordPress.org](https://wordpress.org/support/plugin/the-plus-addons-for-elementor-page-builder/reviews/).
-
-### ⭐ Enjoying The Plus Addons?
-
-If The Plus Addons has helped you build a better website, please consider [leaving a quick review on WordPress.org](https://wordpress.org/support/plugin/the-plus-addons-for-elementor-page-builder/reviews/#new-post). Your feedback helps other creators find the plugin and helps us keep making it better. Need a hand or have a question? [Ask in our free support forum](https://wordpress.org/support/plugin/the-plus-addons-for-elementor-page-builder/) or [join our Facebook community](https://www.facebook.com/groups/theplus4elementor).
 
 ## Complete List of Our Elementor Widgets & Extensions ⤵️
 
@@ -124,329 +91,161 @@ If The Plus Addons has helped you build a better website, please consider [leavi
 
 <strong>Content & Blog</strong>
 
-* <strong>[FREE Blog Website Builder for Elementor 🔥](https://theplusaddons.com/blog-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks) </strong>
-Post Title | Post Content | Post Featured Image | Post Meta | Post Author | Post Comment | Post Navigation (Next/Previous Button)
+* <strong>[Blog Website Builder 🔥](https://theplusaddons.com/blog-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks) </strong>
+Post Title, Post Content, Post Featured Image, Post Meta, Post Author, Post Comment, Post Navigation (Next/Previous Button)
 
-* <strong> [FREE Block Quote Box for Elementor](https://theplusaddons.com/widgets/blockquote/?&utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Block Quote Box](https://theplusaddons.com/widgets/blockquote/?&utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Heading Title for Elementor](https://theplusaddons.com/widgets/heading-titles/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Heading Title](https://theplusaddons.com/widgets/heading-titles/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Heading Animation for Elementor](https://theplusaddons.com/widgets/heading-animation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Heading Animation](https://theplusaddons.com/widgets/heading-animation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Blog Posts Listing for Elementor](https://theplusaddons.com/elementor-listing/blog-post/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-Grid Post Layout | Masonry Post Layout | Metro Post Layout | Post Carousel Slider | Stagger Load Layout
+* <strong>[Blog Posts Listing](https://theplusaddons.com/elementor-listing/blog-post/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Message Box for Elementor & Toast Notification](https://theplusaddons.com/widgets/message-box/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Message Box & Toast Notification](https://theplusaddons.com/widgets/message-box/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong> [FREE Advanced Text Block for Elementor](https://theplusaddons.com/widgets/advance-text-block/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Advanced Text Block](https://theplusaddons.com/widgets/advance-text-block/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[Blog Builder: Post Navigation](https://theplusaddons.com/blog-builder/#blog-single?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Blog Builder: Post Navigation](https://theplusaddons.com/blog-builder/#blog-single?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREEMIUM Dynamic Tags for Elementor](https://theplusaddons.com/elementor-extras/dynamic-tags/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[FREEMIUM Dynamic Tags](https://theplusaddons.com/elementor-extras/dynamic-tags/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>Media & Gallery</strong>
 
-* <strong>[FREE Video Player for Elementor](https://theplusaddons.com/widgets/videos/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Video Player](https://theplusaddons.com/widgets/videos/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Image Gallery for Elementor](https://theplusaddons.com/elementor-listing/image-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-Image Grid Gallery | Image Masonry Gallery | Image Metro Gallery | Image Carousel Slider
+* <strong>[Image Gallery](https://theplusaddons.com/elementor-listing/image-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>Interactive Elements</strong>
 
-* <strong>[FREE Countdown Timer for Elementor 🔥](https://theplusaddons.com/widgets/countdown/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Countdown Timer 🔥](https://theplusaddons.com/widgets/countdown/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Info Box for Elementor / Icon box 🔥](https://theplusaddons.com/widgets/infobox/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Info Box / Icon box 🔥](https://theplusaddons.com/widgets/infobox/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Pie Chart & Doughnut for Elementor](https://theplusaddons.com/widgets/piechart/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Pie Chart & Doughnut](https://theplusaddons.com/widgets/piechart/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Pricing Tables for Elementor](https://theplusaddons.com/widgets/pricing-table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Pricing Tables](https://theplusaddons.com/widgets/pricing-table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Progress Bar for Elementor](https://theplusaddons.com/widgets/progress-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Progress Bar](https://theplusaddons.com/widgets/progress-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Flip Box for Elementor](https://theplusaddons.com/widgets/flipbox/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Flip Box](https://theplusaddons.com/widgets/flipbox/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Accordions for Elementor / Content Toggle / Collapsible Content 🔥](https://theplusaddons.com/widgets/accordion/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Accordions / Content Toggle / Collapsible Content 🔥](https://theplusaddons.com/widgets/accordion/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Tabs for Elementor 🔥](https://theplusaddons.com/widgets/tabs-tours/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Tabs 🔥](https://theplusaddons.com/widgets/tabs-tours/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>Forms</strong>
 
-* <strong>[FREEMIUM Form Builder for Elementor](https://theplusaddons.com/elementor-builder/form-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[FREEMIUM Form Builder](https://theplusaddons.com/elementor-builder/form-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Contact form 7 Styler for Elementor](https://theplusaddons.com/widgets/contact-form-7/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Contact form 7 Styler](https://theplusaddons.com/widgets/contact-form-7/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Everest Forms Styler for Elementor](https://theplusaddons.com/widgets/everest-forms/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Everest Forms Styler](https://theplusaddons.com/widgets/everest-forms/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Gravity Forms Styler for Elementor](https://theplusaddons.com/widgets/gravity-forms/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>  
+* <strong>[Gravity Forms Styler](https://theplusaddons.com/widgets/gravity-forms/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Ninja Forms Styler Widget for Elementor](https://theplusaddons.com/widgets/ninja-forms/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Ninja Forms Styler Widget](https://theplusaddons.com/widgets/ninja-forms/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE WP Forms Styler Widget for Elementor](https://theplusaddons.com/elementor-widget/wpforms-styler/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[WP Forms Styler Widget](https://theplusaddons.com/elementor-widget/wpforms-styler/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>People & Social Proof</strong>
 
-* <strong>[FREE Social Icons for Elementor](https://theplusaddons.com/widgets/social-icon/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Social Icons](https://theplusaddons.com/widgets/social-icon/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Team Members Listing for Elementor](https://theplusaddons.com/elementor-listing/team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-Grid Team Member Listing | Masonry Team Member Listing | Carousel Slider for Team Member Listing
+* <strong>[Team Members Listing](https://theplusaddons.com/elementor-listing/team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Testimonials Listing for Elementor](https://theplusaddons.com/elementor-listing/testimonials/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Testimonials Listing](https://theplusaddons.com/elementor-listing/testimonials/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Client Logos Listing for Elementor](https://theplusaddons.com/elementor-listing/client-logos/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-Grid Logo Layout | Client Logo Masonry Layout
+* <strong>[Client Logos Listing](https://theplusaddons.com/elementor-listing/client-logos/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>Navigation & Header</strong>
 
-* <strong>[FREE Navigation Menu Lite for Elementor](https://theplusaddons.com/widgets/elementor-header-navigation-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Navigation Menu Lite](https://theplusaddons.com/widgets/elementor-header-navigation-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[Header Meta Content for Elementor](https://theplusaddons.com/help/header-meta-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Header Meta Content](https://theplusaddons.com/help/header-meta-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>Effects & Scrolling</strong>
 
-* <strong>[FREE Smooth Scroll for Elementor](https://theplusaddons.com/widgets/smooth-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Smooth Scroll](https://theplusaddons.com/widgets/smooth-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Full Page for Elementor 🔥](https://theplusaddons.com/widgets/best-page-scrolling-options-for-elementor/#full-piling?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Full Page 🔥](https://theplusaddons.com/widgets/best-page-scrolling-options-for-elementor/#full-piling?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong> [FREE Glass Morphism Effect for Elementor / Forested Glass Effect](https://theplusaddons.com/plus-extras/glass-morphism/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Glass Morphism Effect / Forested Glass Effect](https://theplusaddons.com/plus-extras/glass-morphism/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong> [FREE Advanced Shadow for Elementor](https://theplusaddons.com/elementor-extras/neumorphism/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Advanced Shadow](https://theplusaddons.com/elementor-extras/neumorphism/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Dark Mode for Elementor 🔥](https://theplusaddons.com/widgets/elementor-dark-mode/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Dark Mode 🔥](https://theplusaddons.com/widgets/elementor-dark-mode/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 <strong>Utility & Workflow</strong>
 
-* <strong>[FREE Buttons for Elementor](https://theplusaddons.com/widgets/buttons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Buttons](https://theplusaddons.com/widgets/buttons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[Custom Icon Widget for Elementor](https://theplusaddons.com/elementor-widget/custom-icons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Custom Icon Widget](https://theplusaddons.com/elementor-widget/custom-icons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Equal Height for Elementor ( Same Column Height ) 🔥](https://theplusaddons.com/plus-extras/equal-height/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Equal Height ( Same Column Height ) 🔥](https://theplusaddons.com/plus-extras/equal-height/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Wrapper Link for Elementor - Custom Link Full Flexbox/Grid Container & Section 🔥 ](https://theplusaddons.com/plus-extras/wrapper-link/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+* <strong>[Wrapper Link - Custom Link Full Flexbox/Grid Container & Section 🔥](https://theplusaddons.com/plus-extras/wrapper-link/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Age Verification Gate for Elementor 🔥](https://theplusaddons.com/widgets/age-gate/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Age Verification Gate 🔥](https://theplusaddons.com/widgets/age-gate/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[FREE Cross Domain Copy and Paste for Elementor 🔥](https://theplusaddons.com/plus-extras/cross-domain-copy-paste-and-live-copy-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Cross Domain Copy and Paste 🔥](https://theplusaddons.com/plus-extras/cross-domain-copy-paste-and-live-copy-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
-* <strong>[Meeting Scheduler for Elementor](https://theplusaddons.com/help/meeting-scheduler/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+* <strong>[Meeting Scheduler](https://theplusaddons.com/help/meeting-scheduler/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
 
 ### 🏆 75+ PREMIUM ELEMENTOR Widgets
 
 <strong>WooCommerce</strong>
 
-* <strong>[WooCommerce Store Builder for Elementor](https://theplusaddons.com/woo-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-My Account Page | Order Track Page | Cart Page | Checkout Page | Single Product Page | Thank You Page | Search Filters
-
-* <strong>[Woo Products for Elementor](https://theplusaddons.com/elementor-listing/woocommerce-product/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-Woo Products Carousel | Products Filter | Products Grid Layout | Products Infinite Load | Products Load More | Products Metro | Products Pagination
-
-* <strong>[WooCommerce Quick View for Elementor](https://theplusaddons.com/docs/add-product-post-quick-view-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[WooCommerce Wishlist for Elementor](https://theplusaddons.com/docs/add-woocommerce-product-wishlist-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[WooCommerce Compare for Elementor](https://theplusaddons.com/docs/add-product-compare-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[WooCommerce Coupon Code for Elementor](https://theplusaddons.com/help/coupon-code/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[WooCommerce Multi Step Checkout for Elementor](https://theplusaddons.com/docs/create-woocommerce-multi-step-checkout-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Woo Product Images for Elementor](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Woo Single Pricing for Elementor](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Woo Single Tabs for Elementor](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Woo Single Basic for Elementor](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+[WooCommerce Store Builder](https://theplusaddons.com/woo-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Woo Products](https://theplusaddons.com/elementor-listing/woocommerce-product/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [WooCommerce Quick View](https://theplusaddons.com/docs/add-product-post-quick-view-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [WooCommerce Wishlist](https://theplusaddons.com/docs/add-woocommerce-product-wishlist-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [WooCommerce Compare](https://theplusaddons.com/docs/add-product-compare-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [WooCommerce Coupon Code](https://theplusaddons.com/help/coupon-code/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [WooCommerce Multi Step Checkout](https://theplusaddons.com/docs/create-woocommerce-multi-step-checkout-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Woo Product Images](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Woo Single Pricing](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Woo Single Tabs](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Woo Single Basic](https://theplusaddons.com/docs/edit-woocommerce-product-page-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Content, Blog & Data</strong>
 
-* <strong>[Pricing List for Elementor](https://theplusaddons.com/elementor-widget/price-list/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Stylist Bullet Feature List for Elementor](https://theplusaddons.com/widgets/stylish-list/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Data Table for Elementor *(TablePress Alternative)*](https://theplusaddons.com/widgets/table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Advanced Typography for Elementor](https://theplusaddons.com/widgets/advanced-typography/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Showcase Process/Steps for Elementor](https://theplusaddons.com/widgets/process-steps/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Timeline for Elementor](https://theplusaddons.com/widgets/timeline/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Unfold for Elementor](https://theplusaddons.com/widgets/unfold-expand-toggle/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Switcher for Elementor](https://theplusaddons.com/widgets/switcher/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Blog Posts Listing for Elementor](https://theplusaddons.com/elementor-listing/blog-post/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-Post Carousel | Post Grid | Post Filter | Post Infinite Load | Post Load More | Post Pagination
-
-* <strong>[Table of Contents for Elementor](https://theplusaddons.com/widgets/table-of-contents/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Number Counter for Elementor](https://theplusaddons.com/widgets/number-counter/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+[Pricing List](https://theplusaddons.com/elementor-widget/price-list/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Stylist Bullet Feature List](https://theplusaddons.com/widgets/stylish-list/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Data Table *(TablePress Alternative)*](https://theplusaddons.com/widgets/table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Advanced Typography](https://theplusaddons.com/widgets/advanced-typography/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Showcase Process/Steps](https://theplusaddons.com/widgets/process-steps/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Timeline](https://theplusaddons.com/widgets/timeline/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Unfold](https://theplusaddons.com/widgets/unfold-expand-toggle/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Switcher](https://theplusaddons.com/widgets/switcher/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Blog Posts Listing](https://theplusaddons.com/elementor-listing/blog-post/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Table of Contents](https://theplusaddons.com/widgets/table-of-contents/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Number Counter](https://theplusaddons.com/widgets/number-counter/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Media, Sliders & Galleries</strong>
 
-* <strong>[Image Scroll sequence for Elementor](https://theplusaddons.com/widgets/elementor-image-scroll-sequence/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Mp3 Audio Player for Elementor](https://theplusaddons.com/elementor-widget/audio-player/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Before and After Image Slider Comparison for Elementor](https://theplusaddons.com/elementor-widget/before-after-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Advanced Carousel Anything Slider for Elementor](https://theplusaddons.com/widgets/elementor-carousel-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Carousel Slider Remote for Elementor *(Custom Dots, Arrows, Next Previous Button)* ](https://theplusaddons.com/widgets/elementor-carousel-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Image Gallery for Elementor](https://theplusaddons.com/elementor-listing/image-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-Image Carousel | Image Filter | ACF Gallery Field | Image Grid Layout | Image Metro | Image Masonry Layout
+[Image Scroll sequence](https://theplusaddons.com/widgets/elementor-image-scroll-sequence/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Mp3 Audio Player](https://theplusaddons.com/elementor-widget/audio-player/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Before and After Image Slider Comparison](https://theplusaddons.com/elementor-widget/before-after-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Advanced Carousel Anything Slider](https://theplusaddons.com/widgets/elementor-carousel-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Carousel Slider Remote *(Custom Dots, Arrows, Next Previous Button)*](https://theplusaddons.com/widgets/elementor-carousel-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Image Gallery](https://theplusaddons.com/elementor-listing/image-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Creative & Visual</strong>
 
-* <strong>[Advertisement Banners for Elementor](https://theplusaddons.com/widgets/advrtsment-banner/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Advanced Animated Separator & Section Shape Dividers for Elementor](https://theplusaddons.com/widgets/advanced-separators/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Animated Service Boxes, Sliding Boxes & Horizontal & Vertical Image Accordion](https://theplusaddons.com/widgets/animated-service-boxes/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Creative Image & Photo for Elementor](https://theplusaddons.com/widgets/creative-images/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Draw SVG Icon Animation for Elementor](https://theplusaddons.com/elementor-widget/draw-animated-svg-icon/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Dynamic Devices Mockup & Device Frame for Elementor](https://theplusaddons.com/widgets/device-dynamic/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Hotspot Image or Pin Point Image for Elementor](https://theplusaddons.com/widgets/hotspot-pin-point/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Image Cascading for Elementor](https://theplusaddons.com/widgets/image-cascading/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Lottiefiles Animations for Elementor](https://theplusaddons.com/widgets/lottiefiles-animations-elementor?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Morphing Sections for Elementor](https://theplusaddons.com/widgets/morphing-sections/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Row Background for Elementor](https://theplusaddons.com/widgets/row-background/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Mouse Cursor Icon for Elementor](https://theplusaddons.com/widgets/mouse-cursor-icon-widget/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+[Advertisement Banners](https://theplusaddons.com/widgets/advrtsment-banner/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Advanced Animated Separator & Section Shape Dividers](https://theplusaddons.com/widgets/advanced-separators/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Animated Service Boxes, Sliding Boxes & Horizontal & Vertical Image Accordion](https://theplusaddons.com/widgets/animated-service-boxes/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Creative Image & Photo](https://theplusaddons.com/widgets/creative-images/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Draw SVG Icon Animation](https://theplusaddons.com/elementor-widget/draw-animated-svg-icon/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Dynamic Devices Mockup & Device Frame](https://theplusaddons.com/widgets/device-dynamic/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Hotspot Image or Pin Point Image](https://theplusaddons.com/widgets/hotspot-pin-point/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Image Cascading](https://theplusaddons.com/widgets/image-cascading/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Lottiefiles Animations](https://theplusaddons.com/widgets/lottiefiles-animations-elementor?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Morphing Sections](https://theplusaddons.com/widgets/morphing-sections/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Row Background](https://theplusaddons.com/widgets/row-background/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Mouse Cursor Icon](https://theplusaddons.com/widgets/mouse-cursor-icon-widget/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Navigation, Header & Menus</strong>
 
-* <strong>[Circle Floating Icon Menu for Elementor](https://theplusaddons.com/widgets/circle-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Off Canvas for Elementor](https://theplusaddons.com/widgets/off-canvas/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[One Page Scroll Navigation for Elementor](https://theplusaddons.com/widgets/one-page-scroll-navigation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Navigation Builder for Elementor](https://theplusaddons.com/widgets/elementor-header-navigation-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Breadcrumb Bar for Elementor](https://theplusaddons.com/widgets/breadcrumb-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Mobile Menu for Elementor](https://theplusaddons.com/widgets/mobile-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Site Logo for Elementor](https://theplusaddons.com/help/site-logo/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+[Circle Floating Icon Menu](https://theplusaddons.com/widgets/circle-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Off Canvas](https://theplusaddons.com/widgets/off-canvas/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [One Page Scroll Navigation](https://theplusaddons.com/widgets/one-page-scroll-navigation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Navigation Builder](https://theplusaddons.com/widgets/elementor-header-navigation-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Breadcrumb Bar](https://theplusaddons.com/widgets/breadcrumb-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Mobile Menu](https://theplusaddons.com/widgets/mobile-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Site Logo](https://theplusaddons.com/help/site-logo/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Dynamic Listing & Showcase</strong>
 
-* <strong>[Dynamic Post Listing Options](https://theplusaddons.com/elementor-listing/dynamic-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-[Elementor Custom Loop Skins](https://theplusaddons.com/pluslisting/custom-loop-skin-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks) 
-
-* <strong>[Dynamic Category Grid for Elementor](https://theplusaddons.com/pluslisting/dynamic-category/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Dynamic Smart Showcase for Elementor](https://theplusaddons.com/pluslisting/#plus-magazine-post-styles?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-Magazine Slider | Magazine Filter | Dynamic Ticker
+[Dynamic Post Listing Options](https://theplusaddons.com/elementor-listing/dynamic-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Elementor Custom Loop Skins](https://theplusaddons.com/pluslisting/custom-loop-skin-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Dynamic Category Grid](https://theplusaddons.com/pluslisting/dynamic-category/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Dynamic Smart Showcase](https://theplusaddons.com/pluslisting/#plus-magazine-post-styles?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Search & Filters</strong>
 
-* <strong>[Plus Search Filters for Elementor](https://theplusaddons.com/plus-search-filters/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Search Bar for Elementor](https://theplusaddons.com/plus-search-filters/advanced-wp-ajax-searchbar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-Vertical Filters | Horizontal Filters | Filters with Popups | Inline Filters
+[Plus Search Filters](https://theplusaddons.com/plus-search-filters/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Search Bar](https://theplusaddons.com/plus-search-filters/advanced-wp-ajax-searchbar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Scroll & Motion Effects</strong>
 
-* <strong>[Horizontal Scroll for Elementor](https://theplusaddons.com/widgets/elementor-horizontal-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Page Scroll for Elementor](https://theplusaddons.com/widgets/best-page-scrolling-options-for-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Preloader & Page Transitions for Elementor](https://theplusaddons.com/elementor-widget/preloader-and-page-transition/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Global Continuous Effects for Elementor](https://theplusaddons.com/elementor-extras/continuous-effects/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Global Mouse Hover Parallax for Elementor](https://theplusaddons.com/elementor-extras/global-mouse-hover-parallax/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Global Special Overlay Color for Elementor](https://theplusaddons.com/elementor-extras/special-overlay-color/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Global Tilt 3D Effects for Elementor](https://theplusaddons.com/elementor-extras/global-mouse-hover-parallax/#3d-effects/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[MagicScroll Integration for Elementor](https://theplusaddons.com/plus-extras/on-scroll-magic-elementor-parallax/)</strong> 
-
-* <strong>[On Scroll Animation Content for Elementor](https://theplusaddons.com/plus-extras/on-scroll-animations-elementor-any-widgets/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Row Section Scroll Animation for Elementor](https://theplusaddons.com/plus-extras/row-section-full-scroll-animation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+[Horizontal Scroll](https://theplusaddons.com/widgets/elementor-horizontal-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Page Scroll](https://theplusaddons.com/widgets/best-page-scrolling-options-for-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Preloader & Page Transitions](https://theplusaddons.com/elementor-widget/preloader-and-page-transition/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Global Continuous Effects](https://theplusaddons.com/elementor-extras/continuous-effects/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Global Mouse Hover Parallax](https://theplusaddons.com/elementor-extras/global-mouse-hover-parallax/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Global Special Overlay Color](https://theplusaddons.com/elementor-extras/special-overlay-color/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Global Tilt 3D Effects](https://theplusaddons.com/elementor-extras/global-mouse-hover-parallax/#3d-effects/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [MagicScroll Integration](https://theplusaddons.com/plus-extras/on-scroll-magic-elementor-parallax/), [On Scroll Animation Content](https://theplusaddons.com/plus-extras/on-scroll-animations-elementor-any-widgets/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Row Section Scroll Animation](https://theplusaddons.com/plus-extras/row-section-full-scroll-animation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>People & Social</strong>
 
-* <strong>[Team Members for Elementor](https://theplusaddons.com/elementor-listing/team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Testimonials for Elementor](https://theplusaddons.com/elementor-listing/testimonials/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Client Logos for Elementor](https://theplusaddons.com/elementor-listing/client-logos/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Client Logo CSS Filters](https://theplusaddons.com/elementor-listing/client-logos/filter/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>  
-
-* <strong>[Social Feed for Elementor](https://theplusaddons.com/widgets/social-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Social Reviews for Elementor](https://theplusaddons.com/widgets/social-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Social Sharing for Elementor](https://theplusaddons.com/widgets/social-sharing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
+[Team Members](https://theplusaddons.com/elementor-listing/team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Testimonials](https://theplusaddons.com/elementor-listing/testimonials/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Client Logos](https://theplusaddons.com/elementor-listing/client-logos/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Client Logo CSS Filters](https://theplusaddons.com/elementor-listing/client-logos/filter/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Social Feed](https://theplusaddons.com/widgets/social-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Social Reviews](https://theplusaddons.com/widgets/social-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Social Sharing](https://theplusaddons.com/widgets/social-sharing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Layout & Responsive</strong>
 
-* <strong>[Column Ordering In Devices for Elementor](https://theplusaddons.com/elementor-extras/column-ordering-devices/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Custom Media Query Breakpoints for Elementor](https://theplusaddons.com/elementor-extras/custom-media-query-breakpoints/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Column Width(Px,%,Calc()) for Elementor](https://theplusaddons.com/elementor-extras/column-width/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Sticky Column for Elementor](https://theplusaddons.com/plus-extras/elementor-column-improvements-upgrades-responsive/#sticky-column?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+[Column Ordering In Devices](https://theplusaddons.com/elementor-extras/column-ordering-devices/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Custom Media Query Breakpoints](https://theplusaddons.com/elementor-extras/custom-media-query-breakpoints/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Column Width(Px,%,Calc())](https://theplusaddons.com/elementor-extras/column-width/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Sticky Column](https://theplusaddons.com/plus-extras/elementor-column-improvements-upgrades-responsive/#sticky-column?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Marketing, Access & Membership</strong>
 
-* <strong>[Login, Signup & Registration Elementor Form & Password Reset Form for Elementor](https://theplusaddons.com/widgets/login-signup-password/)</strong> 
-
-* <strong>[Password Protect Content, Section, Pages & Posts for Elementor](https://theplusaddons.com/widgets/protected-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Mailchimp Subscription for Elementor](https://theplusaddons.com/elementor-widget/mailchimp-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Facebook & Google Event Tracker for Elementor](https://theplusaddons.com/plus-extras/conversion-event-tracker-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+[Login, Signup & Registration Elementor Form & Password Reset Form](https://theplusaddons.com/widgets/login-signup-password/), [Password Protect Content, Section, Pages & Posts](https://theplusaddons.com/widgets/protected-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Mailchimp Subscription](https://theplusaddons.com/elementor-widget/mailchimp-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Facebook & Google Event Tracker](https://theplusaddons.com/plus-extras/conversion-event-tracker-in-elementor/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
 <strong>Developer & Utility</strong>
 
-* <strong>[RSS Feed for Elementor](https://theplusaddons.com/widgets/social-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> - pull any RSS feed with the Social Feed widget
-
-* <strong>[Google Map for Elementor](https://theplusaddons.com/elementor-widget/google-maps/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>[Display/Conditional Rules for Elementor](https://theplusaddons.com/elementor-extras/display-conditions/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Global Tooltip for Elementor](https://theplusaddons.com/plus-extras/global-tooltips-elementor-widgets/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[White Label for Elementor](https://theplusaddons.com/plus-extras/white-label-branding/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
-
-* <strong>[Custom CSS for Elementor](https://theplusaddons.com/elementor-extras/custom-css/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong>
-
-* <strong>Dynamic Custom Field for Elementor</strong>
+[RSS Feed](https://theplusaddons.com/widgets/social-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Google Map](https://theplusaddons.com/elementor-widget/google-maps/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Display/Conditional Rules](https://theplusaddons.com/elementor-extras/display-conditions/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Global Tooltip](https://theplusaddons.com/plus-extras/global-tooltips-elementor-widgets/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [White Label](https://theplusaddons.com/plus-extras/white-label-branding/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), [Custom CSS](https://theplusaddons.com/elementor-extras/custom-css/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks), Dynamic Custom Field
 
 <strong>More Widgets & Extensions</strong>
 
-* <strong>[Advanced Buttons for Elementor](https://theplusaddons.com/widgets/advanced-buttons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> 
+[Advanced Buttons](https://theplusaddons.com/widgets/advanced-buttons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)
 
-### 🔍 OUR PRODUCTS
-<strong>[🥇 Nexter Blocks](https://theplusblocks.com/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> -  90+ WordPress Blocks for Default Gutenberg Block Editor. The Same Plus Power for Core Gutenberg Block Editor.
-
-<strong>[🥇 NexterWP Theme](https://nexterwp.com/nexter-theme/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> - Best Starter and lightweight Theme for Elementor.
-
- <strong>[🥇 Nexter Extension](https://nexterwp.com/nexter-extension?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)</strong> - Power up your WordPress website with 20+ extensions that work with all themes, boost performance, and harden security.
-
-<strong>[🥇 UiChemy - Convert Figma, Prompts and AI Builds to Elementor, Gutenberg and Bricks](https://uichemy.com/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> - Start from a prompt, a client brief, a Figma design or an AI build. UiChemy turns it into real, editable WordPress you own.
-
-<strong>[🥇WDesignKit](https://wdesignkit.com/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=widgetslinks)</strong> - 1000+ Elementor Template, Elementor Widget Builder, Widget Convertor to Block, Bricks, Cloud Template & Widget Storage & more.
-
-
-== Installation ==
 #### ⚠️ NOTE: This plugin is an extension for Elementor Page Builder
 <a href="https://elementor.com/">Elementor Page Builder</a> plugin must be installed and activated to use our plugin.
 
